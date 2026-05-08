@@ -1,0 +1,1406 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>טיול זאקופנה ופולין 2026 – יוסובוביץ</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;600;800;900&display=swap');
+
+  :root {
+    --accent: #F4A261;
+    --bg: #0F1923;
+    --card: #1A2635;
+    --text: #F0EDE8;
+    --sub: #8A9BAD;
+    --border: #2A3A4A;
+    --time: #F4A261;
+    --blue: #4EA8DE;
+    --green: #52B788;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Heebo', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    max-width: 480px;
+    margin: 0 auto;
+    min-height: 100vh;
+  }
+
+  /* TAB NAV */
+  .tab-nav {
+    position: sticky; top: 0; z-index: 100;
+    background: #0A1520;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+  }
+  .tab-btn {
+    flex: 1; padding: 12px 4px;
+    font-family: 'Heebo', sans-serif;
+    font-size: 11px; font-weight: 700;
+    color: var(--sub); background: none; border: none; cursor: pointer;
+    border-bottom: 3px solid transparent;
+    transition: all 0.2s;
+    display: flex; align-items: center; justify-content: center; gap: 4px;
+  }
+  .tab-btn.active { color: var(--accent); border-bottom-color: var(--accent); }
+
+  /* PAGES */
+  .page { display: none; padding-bottom: 40px; }
+  .page.active { display: block; }
+
+  /* HERO */
+  .hero {
+    background: linear-gradient(160deg, #1B3A5C 0%, #0F1923 100%);
+    padding: 28px 20px 24px; text-align: center;
+    border-bottom: 1px solid var(--border);
+  }
+  .hero-flag { font-size: 26px; letter-spacing: 6px; margin-bottom: 8px; }
+  .hero h1 { font-size: 22px; font-weight: 900; letter-spacing: -0.5px; }
+  .hero p { font-size: 13px; color: var(--sub); margin-top: 5px; }
+  .hero-tags { display: flex; justify-content: center; gap: 8px; margin-top: 12px; flex-wrap: wrap; }
+  .tag {
+    background: rgba(244,162,97,0.15);
+    border: 1px solid rgba(244,162,97,0.3);
+    color: var(--accent); font-size: 11px; font-weight: 600;
+    padding: 4px 10px; border-radius: 20px;
+  }
+
+  /* INFO BAR */
+  .info-bar {
+    background: var(--card); border-bottom: 1px solid var(--border);
+    padding: 12px 20px;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 10px;
+  }
+  .info-item { display: flex; flex-direction: column; gap: 2px; }
+  .info-label { font-size: 10px; color: var(--sub); text-transform: uppercase; letter-spacing: 0.5px; }
+  .info-value { font-size: 12px; font-weight: 600; color: var(--text); }
+  .info-link { font-size: 12px; font-weight: 600; color: var(--blue); text-decoration: none; }
+
+  /* SECTION HEADER */
+  .section-header {
+    display: flex; align-items: center; gap: 10px;
+    padding: 16px 20px 10px;
+  }
+  .section-flag { font-size: 18px; }
+  .section-title { font-size: 13px; font-weight: 800; text-transform: uppercase; letter-spacing: 1px; color: var(--sub); }
+  .section-line { flex: 1; height: 1px; background: var(--border); }
+
+  /* DAY CARD */
+  .day-card {
+    margin: 0 16px 12px;
+    background: var(--card);
+    border-radius: 14px; border: 1px solid var(--border); overflow: hidden;
+  }
+  .day-header {
+    padding: 12px 16px;
+    display: flex; align-items: center; justify-content: space-between;
+    border-bottom: 1px solid var(--border);
+  }
+  .day-header.zak { background: rgba(45,106,79,0.2); }
+  .day-header.sl  { background: rgba(78,168,222,0.15); }
+  .day-header.zat { background: rgba(156,77,200,0.2); }
+  .day-header.kk  { background: rgba(192,57,43,0.2); }
+  .day-num { font-size: 11px; font-weight: 800; color: var(--sub); text-transform: uppercase; letter-spacing: 1px; }
+  .day-date { font-size: 16px; font-weight: 900; color: var(--text); margin-top: 1px; }
+  .day-title { font-size: 12px; font-weight: 600; color: var(--accent); text-align: left; max-width: 160px; }
+
+  /* ACTIVITY ROW */
+  .activity {
+    display: flex; gap: 12px; padding: 10px 16px;
+    border-bottom: 1px solid rgba(42,58,74,0.6);
+    align-items: flex-start;
+  }
+  .activity:last-child { border-bottom: none; }
+  .act-time { font-size: 12px; font-weight: 700; color: var(--time); white-space: nowrap; min-width: 42px; padding-top: 1px; }
+  .act-content { flex: 1; }
+  .act-name { font-size: 13px; font-weight: 600; color: var(--text); line-height: 1.3; }
+  .act-note { font-size: 11px; color: var(--sub); margin-top: 2px; line-height: 1.4; }
+  .act-note a { color: var(--blue); text-decoration: none; }
+  .act-optional {
+    background: rgba(244,162,97,0.1); border: 1px solid rgba(244,162,97,0.2);
+    color: var(--accent); font-size: 10px; font-weight: 600;
+    padding: 2px 7px; border-radius: 10px; margin-right: 6px;
+  }
+  .act-rest {
+    background: rgba(82,183,136,0.1); border: 1px solid rgba(82,183,136,0.2);
+    color: var(--green); font-size: 10px; font-weight: 600;
+    padding: 2px 7px; border-radius: 10px; margin-right: 6px;
+  }
+
+  /* NAV BUTTONS */
+  .nav-btns { display: flex; gap: 4px; align-items: center; flex-shrink: 0; }
+  .act-nav {
+    background: rgba(78,168,222,0.15); border: 1px solid rgba(78,168,222,0.3);
+    color: var(--blue); border-radius: 16px; padding: 4px 8px;
+    font-size: 11px; font-weight: 600; font-family: 'Heebo', sans-serif;
+    text-decoration: none; white-space: nowrap; flex-shrink: 0; align-self: center;
+  }
+  .act-nav-gmap {
+    background: rgba(82,183,136,0.15); border: 1px solid rgba(82,183,136,0.3);
+    color: var(--green); border-radius: 16px; padding: 4px 8px;
+    font-size: 11px; font-weight: 600; font-family: 'Heebo', sans-serif;
+    text-decoration: none; white-space: nowrap; flex-shrink: 0; align-self: center;
+  }
+
+  /* NOTES CARD */
+  .notes-card {
+    margin: 0 16px 12px;
+    background: rgba(244,162,97,0.08); border: 1px solid rgba(244,162,97,0.2);
+    border-radius: 14px; padding: 14px 16px;
+  }
+  .notes-title { font-size: 12px; font-weight: 800; color: var(--accent); margin-bottom: 10px; text-transform: uppercase; letter-spacing: 0.5px; }
+  .note-item { display: flex; gap: 8px; margin-bottom: 6px; font-size: 12px; color: var(--sub); line-height: 1.4; align-items: flex-start; }
+  .note-item:last-child { margin-bottom: 0; }
+  .note-emoji { flex-shrink: 0; }
+  .note-item a { color: var(--blue); text-decoration: none; }
+
+  /* RESTAURANTS PAGE */
+  #page-restaurants { background: #F7F4EF; color: #1A1A1A; }
+  .rest-header { text-align: center; padding: 24px 20px 16px; background: #F7F4EF; }
+  .rest-header h2 { font-size: 20px; font-weight: 800; color: #1A1A1A; }
+  .rest-header p { font-size: 13px; color: #666; margin-top: 4px; }
+  .country-block { margin: 0 16px 20px; }
+  .country-header {
+    display: flex; align-items: center; gap: 10px;
+    padding: 10px 14px; border-radius: 12px; margin-bottom: 10px;
+    font-weight: 800; font-size: 14px; color: white;
+  }
+  .country-header.zak { background: #2D6A4F; }
+  .country-header.sl  { background: #1565C0; }
+  .country-header.kk  { background: #C0392B; }
+  .country-header .flag { font-size: 18px; }
+  .restaurant-card {
+    background: #FFFFFF; border: 1px solid #E8E0D5;
+    border-radius: 12px; padding: 12px 14px; margin-bottom: 8px;
+    display: flex; align-items: center; justify-content: space-between;
+    text-decoration: none; color: inherit;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+  }
+  .card-left { display: flex; align-items: center; gap: 10px; flex: 1; }
+  .emoji { font-size: 20px; width: 28px; text-align: center; flex-shrink: 0; }
+  .card-name { font-size: 14px; font-weight: 600; color: #1A1A1A; line-height: 1.3; }
+  .card-type { font-size: 11px; color: #666; margin-top: 2px; }
+  .rest-nav-btns { display: flex; gap: 6px; flex-shrink: 0; }
+  .nav-btn {
+    background: #1A73E8; color: white; border: none;
+    border-radius: 20px; padding: 6px 10px;
+    font-size: 11px; font-family: 'Heebo', sans-serif; font-weight: 600;
+    cursor: pointer; text-decoration: none; white-space: nowrap;
+  }
+  .nav-btn-g {
+    background: #2E7D32; color: white; border: none;
+    border-radius: 20px; padding: 6px 10px;
+    font-size: 11px; font-family: 'Heebo', sans-serif; font-weight: 600;
+    cursor: pointer; text-decoration: none; white-space: nowrap;
+  }
+  .rest-note {
+    margin: 0 16px 16px; background: #FFF8E7; border: 1px solid #F0D58C;
+    border-radius: 10px; padding: 10px 14px;
+    font-size: 12px; color: #7A6200; text-align: center;
+  }
+
+  /* ATTRACTIONS PAGE */
+  .att-section { display:flex; align-items:center; gap:10px; padding:16px 20px 8px; }
+  .att-section-flag { font-size:18px; }
+  .att-section-title { font-size:12px; font-weight:800; text-transform:uppercase; letter-spacing:1px; color:var(--sub); }
+  .att-section-line { flex:1; height:1px; background:var(--border); }
+  .att-card { margin:0 16px 10px; background:var(--card); border-radius:14px; border:1px solid var(--border); overflow:hidden; }
+  .att-top { padding:12px 16px 8px; display:flex; gap:10px; align-items:flex-start; }
+  .att-emoji { font-size:22px; flex-shrink:0; }
+  .att-name { font-size:14px; font-weight:700; color:var(--text); line-height:1.3; }
+  .att-loc { font-size:11px; color:var(--sub); margin-top:2px; }
+  .att-desc { font-size:12px; color:#9BB5C8; line-height:1.5; padding:0 16px 10px; }
+  .att-actions { display:flex; gap:8px; padding:0 16px 12px; flex-wrap:wrap; }
+  .att-btn-book { background:var(--accent); color:#1A1A1A; border:none; border-radius:20px; padding:7px 12px; font-size:12px; font-family:'Heebo',sans-serif; font-weight:700; cursor:pointer; text-decoration:none; }
+  .att-btn-nav { background:rgba(78,168,222,0.15); border:1px solid rgba(78,168,222,0.3); color:var(--blue); border-radius:20px; padding:7px 12px; font-size:12px; font-family:'Heebo',sans-serif; font-weight:600; text-decoration:none; }
+  .att-btn-gmap { background:rgba(82,183,136,0.15); border:1px solid rgba(82,183,136,0.3); color:var(--green); border-radius:20px; padding:7px 12px; font-size:12px; font-family:'Heebo',sans-serif; font-weight:600; text-decoration:none; }
+  .att-badge { display:inline-block; font-size:10px; font-weight:700; padding:2px 6px; border-radius:10px; margin-right:4px; vertical-align:middle; }
+  .att-badge-kids { background:rgba(82,183,136,0.2); color:var(--green); border:1px solid rgba(82,183,136,0.3); }
+  .att-badge-pop { background:rgba(244,162,97,0.2); color:var(--accent); border:1px solid rgba(244,162,97,0.3); }
+  .att-badge-pre { background:rgba(231,76,60,0.2); color:#E74C3C; border:1px solid rgba(231,76,60,0.3); }
+
+  /* SHOPPING PAGE */
+  .shop-section { display:flex; align-items:center; gap:10px; padding:16px 20px 8px; }
+  .shop-section-flag { font-size:18px; }
+  .shop-section-title { font-size:12px; font-weight:800; text-transform:uppercase; letter-spacing:1px; color:var(--sub); }
+  .shop-section-line { flex:1; height:1px; background:var(--border); }
+  .shop-card { margin:0 16px 10px; background:var(--card); border-radius:14px; border:1px solid var(--border); overflow:hidden; padding:14px 16px; }
+  .shop-card-header { display:flex; gap:12px; align-items:flex-start; margin-bottom:6px; }
+  .shop-emoji { font-size:26px; flex-shrink:0; }
+  .shop-name { font-size:15px; font-weight:700; color:var(--text); }
+  .shop-sub { font-size:11px; color:var(--sub); margin-top:2px; }
+  .shop-desc { font-size:12px; color:#9BB5C8; line-height:1.6; }
+  .shop-tip { display:inline-block; background:rgba(244,162,97,0.15); border:1px solid rgba(244,162,97,0.3); color:var(--accent); font-size:11px; font-weight:600; padding:3px 8px; border-radius:10px; margin-top:8px; }
+  .shop-where { font-size:11px; color:var(--sub); margin-top:6px; }
+  .shop-price { display:inline-block; background:rgba(82,183,136,0.15); border:1px solid rgba(82,183,136,0.3); color:var(--green); font-size:11px; font-weight:600; padding:3px 8px; border-radius:10px; margin-top:4px; margin-right:4px; }
+
+  footer { text-align:center; padding:20px; font-size:11px; color:var(--sub); background:var(--bg); }
+</style>
+</head>
+<body>
+
+<nav class="tab-nav">
+  <button class="tab-btn active" onclick="switchTab('trip',this)">🗓️ טיול</button>
+  <button class="tab-btn" onclick="switchTab('restaurants',this)">🍽️ מסעדות</button>
+  <button class="tab-btn" onclick="switchTab('attractions',this)">🎯 אטרקציות</button>
+  <button class="tab-btn" onclick="switchTab('shopping',this)">🛒 קניות</button>
+</nav>
+
+<!-- ===== TRIP PAGE ===== -->
+<div id="page-trip" class="page active">
+
+  <div class="hero">
+    <div class="hero-flag">🇵🇱 ⛰️ 🇸🇰</div>
+    <h1>זאקופנה ופולין 2026</h1>
+    <p>6–16 יולי • משפחת יוסובוביץ • 4 נפשות</p>
+    <div class="hero-tags">
+      <span class="tag">✈️ WIZZ Air</span>
+      <span class="tag">🏔️ זאקופנה</span>
+      <span class="tag">🎢 Energylandia</span>
+      <span class="tag">🧂 מכרות מלח</span>
+    </div>
+  </div>
+
+  <div class="info-bar">
+    <div class="info-item"><span class="info-label">טיסה הלוך</span><span class="info-value">W6 209 · YW8G9T</span></div>
+    <div class="info-item"><span class="info-label">טיסה חזור</span><span class="info-value">W6 2097 · YW8G9T</span></div>
+    <div class="info-item"><span class="info-label">רכב</span><span class="info-value">ONE RENT #76727 · Skoda Superb</span></div>
+    <div class="info-item"><span class="info-label">לינה זאקופנה</span><span class="info-value">Apartament PAJO II</span></div>
+    <div class="info-item"><span class="info-label">לינה זאטור</span><span class="info-value">The Palm 35 by Housine</span></div>
+    <div class="info-item"><span class="info-label">לינה קרקוב</span><span class="info-value">K4 Aparthotel, Krótka 4</span></div>
+    <div class="info-item"><span class="info-label">חירום</span><span class="info-value">📞 112</span></div>
+    <div class="info-item"><span class="info-label">אגרת פולין</span><a class="info-link" href="https://autopay.pl/en" target="_blank">autopay.pl ↗</a></div>
+  </div>
+
+  <!-- ZAKOPANE SECTION -->
+  <div class="section-header">
+    <span class="section-flag">🇵🇱</span>
+    <span class="section-title">זאקופנה + סלובקיה</span>
+    <div class="section-line"></div>
+  </div>
+
+  <!-- יום 1 -->
+  <div class="day-card">
+    <div class="day-header zak">
+      <div><div class="day-num">יום 1</div><div class="day-date">6/7 שני</div></div>
+      <div class="day-title">✈️ נחיתה + דרך לזאקופנה</div>
+    </div>
+    <div class="activity">
+      <div class="act-time">09:00</div>
+      <div class="act-content">
+        <div class="act-name">יציאה לנתב"ג</div>
+        <div class="act-note">לוודא מדד עומס • <a href="https://tlvport.netlify.app/" target="_blank">tlvport.netlify.app</a></div>
+      </div>
+    </div>
+    <div class="activity">
+      <div class="act-time">11:05</div>
+      <div class="act-content">
+        <div class="act-name">המראה TLV → קרקוב</div>
+        <div class="act-note">WIZZ Air W6 209 · אישור YW8G9T · זמן טיסה 3:46</div>
+      </div>
+    </div>
+    <div class="activity">
+      <div class="act-time">13:50</div>
+      <div class="act-content">
+        <div class="act-name">נחיתה קרקוב (KRK)</div>
+        <div class="act-note">שדה Balice</div>
+      </div>
+      <a class="act-nav" href="https://waze.com/ul?q=Krakow+Airport+Balice" target="_blank">וויז</a>
+    </div>
+    <div class="activity">
+      <div class="act-time">14:00</div>
+      <div class="act-content">
+        <div class="act-name">קבלת רכב – ONE RENT</div>
+        <div class="act-note">Skoda Superb Wagon · נציג ממתין מחוץ לטרמינל · תשלום באשראי · #76727</div>
+      </div>
+    </div>
+    <div class="activity">
+      <div class="act-time">14:45</div>
+      <div class="act-content">
+        <div class="act-name"><span class="act-optional">אופציה</span> עצירה – רכבל Góra Chełm</div>
+        <div class="act-note">Myślenice · 40 דקות מהשדה · בדרך לזאקופנה · נוף מדהים על ההרים</div>
+      </div>
+      <a class="act-nav" href="https://waze.com/ul?q=Kolej+Linowa+Chelm+Myslenice" target="_blank">וויז</a>
+    </div>
+    <div class="activity">
+      <div class="act-time">15:30</div>
+      <div class="act-content">
+        <div class="act-name">🍽️ ארוחה – Karczma na Chełmie</div>
+        <div class="act-note"><span class="act-rest">מסעדה</span> פונדק עץ בפסגה · נסו Oscypek (גבינה מעושנת + ריבת חמוציות)</div>
+      </div>
+      <a class="act-nav" href="https://waze.com/ul?q=Karczma+na+Chelm+Myslenice" target="_blank">וויז</a>
+    </div>
+    <div class="activity">
+      <div class="act-time">16:30</div>
+      <div class="act-content">
+        <div class="act-name">נסיעה לזאקופנה</div>
+        <div class="act-note">~1.5 שעות מ-Myślenice · 2 שעות מהשדה ישירות</div>
+      </div>
+    </div>
+    <div class="activity">
+      <div class="act-time">18:00</div>
+      <div class="act-content">
+        <div class="act-name">הגעה לדירה – Apartament PAJO II</div>
+        <div class="act-note">Rezydencja Tatry · חלל מלח · מרפסת · חניה</div>
+      </div>
+      <a class="act-nav" href="https://waze.com/ul?q=Rezydencja+Tatry+Zakopane" target="_blank">וויז</a>
+    </div>
+    <div class="activity">
+      <div class="act-time">19:30</div>
+      <div class="act-content">
+        <div class="act-name">טיול במדרחוב Krupówki + קניות לדירה</div>
+        <div class="act-note">ריחות, חנויות, אווירה הררית</div>
+      </div>
+      <a class="act-nav" href="https://waze.com/ul?q=Krupowki+Zakopane" target="_blank">וויז</a>
+    </div>
+  </div>
+
+  <!-- יום 2 -->
+  <div class="day-card">
+    <div class="day-header sl">
+      <div><div class="day-num">יום 2</div><div class="day-date">7/7 שלישי</div></div>
+      <div class="day-title">🚣 אגם דונייץ וסלובקיה</div>
+    </div>
+    <div class="activity">
+      <div class="act-time">09:00</div>
+      <div class="act-content">
+        <div class="act-name">יציאה מזאקופנה → גבול סלובקיה</div>
+        <div class="act-note">~1.5–2 שעות נסיעה לאזור אגם Dunajec</div>
+      </div>
+    </div>
+    <div class="activity">
+      <div class="act-time">10:30</div>
+      <div class="act-content">
+        <div class="act-name">Rafting DUNAJEC – שייט בנהר</div>
+        <div class="act-note">סירות עץ מסורתיות · קניון מרהיב · ~2 שעות · מתאים לכל הגילאים</div>
+      </div>
+      <a class="act-nav" href="https://waze.com/ul?q=Dunajec+river+rafting+Sromowce" target="_blank">וויז</a>
+    </div>
+    <div class="activity">
+      <div class="act-time">13:00</div>
+      <div class="act-content">
+        <div class="act-name">🍽️ ארוחת צהריים – מסעדה באזור</div>
+        <div class="act-note"><span class="act-rest">מסעדה</span> Czorsztyn / Niedzica · מנות פולניות מקומיות</div>
+      </div>
+      <a class="act-nav" href="https://waze.com/ul?q=Niedzica+restaurant" target="_blank">וויז</a>
+    </div>
+    <div class="activity">
+      <div class="act-time">14:30</div>
+      <div class="act-content">
+        <div class="act-name">Kolejka górska – מגלשות הרים</div>
+        <div class="act-note">נוף על האגם · ריגוש מדהים</div>
+      </div>
+      <a class="act-nav" href="https://waze.com/ul?q=Kolejka+gorska+Czorsztyn" target="_blank">וויז</a>
+    </div>
+    <div class="activity">
+      <div class="act-time">15:30</div>
+      <div class="act-content">
+        <div class="act-name">Tyrolka Czorsztyn – זיפ-ליין מעל הנהר</div>
+        <div class="act-note">טיסה על כבל מעל המים</div>
+      </div>
+      <a class="act-nav" href="https://waze.com/ul?q=Tyrolka+Czorsztyn+Nad+Woda" target="_blank">וויז</a>
+    </div>
+    <div class="activity">
+      <div class="act-time">16:30</div>
+      <div class="act-content">
+        <div class="act-name">Brama w Gorce – שביל צמרות עצים</div>
+        <div class="act-note">מרכז טבע · הליכה מעל צמרות</div>
+      </div>
+      <a class="act-nav" href="https://waze.com/ul?q=Brama+w+Gorce+Centrum+Przyrodniczo" target="_blank">וויז</a>
+    </div>
+    <div class="activity">
+      <div class="act-time">18:30</div>
+      <div class="act-content"><div class="act-name">חזרה לזאקופנה</div></div>
+      <a class="act-nav" href="https://waze.com/ul?q=Rezydencja+Tatry+Zakopane" target="_blank">וויז</a>
+    </div>
+  </div>
+
+  <!-- יום 3 -->
+  <div class="day-card">
+    <div class="day-header zak">
+      <div><div class="day-num">יום 3</div><div class="day-date">8/7 רביעי</div></div>
+      <div class="day-title">⛰️ הר גובלובקה</div>
+    </div>
+    <div class="activity">
+      <div class="act-time">10:00</div>
+      <div class="act-content">
+        <div class="act-name">הר Gubałówka – חניון + רכבל</div>
+        <div class="act-note">עלייה ברכבל ל-1,120 מ' · נוף פנורמי על הטטרה</div>
+      </div>
+      <a class="act-nav" href="https://waze.com/ul?q=Parking+Gubalowka+Zakopane" target="_blank">וויז</a>
+    </div>
+    <div class="activity">
+      <div class="act-time">11:00</div>
+      <div class="act-content">
+        <div class="act-name">אטרקציות גובלובקה – Alpine coaster, מגלשות, climbing</div>
+        <div class="act-note">פעילויות לכל הגילאים בפסגה</div>
+      </div>
+    </div>
+    <div class="activity">
+      <div class="act-time">13:30</div>
+      <div class="act-content">
+        <div class="act-name">🍽️ ארוחת צהריים – מסעדה בגובלובקה</div>
+        <div class="act-note"><span class="act-rest">מסעדה</span> נוף לאמפיתאטרון הטטרה · נסו Oscypek!</div>
+      </div>
+      <a class="act-nav" href="https://waze.com/ul?q=Gubalowka+restaurant+Zakopane" target="_blank">וויז</a>
+    </div>
+    <div class="activity">
+      <div class="act-time">15:00</div>
+      <div class="act-content">
+        <div class="act-name">ירידה + טיול Krupówki</div>
+        <div class="act-note">קניות מזכרות, Oscypek ברחוב, Kürtőskalács</div>
+      </div>
+      <a class="act-nav" href="https://waze.com/ul?q=Krupowki+Zakopane" target="_blank">וויז</a>
+    </div>
+  </div>
+
+  <!-- יום 4 -->
+  <div class="day-card">
+    <div class="day-header zak">
+      <div><div class="day-num">יום 4</div><div class="day-date">9/7 חמישי</div></div>
+      <div class="day-title">🥾 טיול בהרים – בחירה!</div>
+    </div>
+    <div class="activity">
+      <div class="act-time">09:00</div>
+      <div class="act-content">
+        <div class="act-name"><span class="act-optional">אפשרות א</span> Dolina Kościeliska – עמק יפהפה</div>
+        <div class="act-note">~10 ק"מ · מערות + נחל · קל/בינוני</div>
+      </div>
+      <a class="act-nav" href="https://waze.com/ul?q=Dolina+Koscieliska+Zakopane" target="_blank">וויז</a>
+    </div>
+    <div class="activity">
+      <div class="act-time">09:00</div>
+      <div class="act-content">
+        <div class="act-name"><span class="act-optional">אפשרות ב</span> Dolina białego – מפל מים</div>
+        <div class="act-note">טיול קצר ונוח · מושלם לילדים</div>
+      </div>
+      <a class="act-nav" href="https://waze.com/ul?q=Dolina+Bialego+Zakopane" target="_blank">וויז</a>
+    </div>
+    <div class="activity">
+      <div class="act-time">09:00</div>
+      <div class="act-content">
+        <div class="act-name"><span class="act-optional">אפשרות ג</span> סלובקיה – Aquapark Tatralandia</div>
+        <div class="act-note">1.5 שעות נסיעה · ליפטובסקי מיקולאש · פארק מים ענק</div>
+      </div>
+      <a class="act-nav" href="https://waze.com/ul?q=Aquapark+Tatralandia" target="_blank">וויז</a>
+    </div>
+    <div class="activity">
+      <div class="act-time">13:00</div>
+      <div class="act-content">
+        <div class="act-name">🍽️ ארוחת צהריים – לפי המסלול שנבחר</div>
+        <div class="act-note"><span class="act-rest">מסעדה</span> Kościelisko: Karczma Pasterska · Tatralandia: מסעדות הפארק</div>
+      </div>
+    </div>
+    <div class="activity">
+      <div class="act-time">18:00</div>
+      <div class="act-content"><div class="act-name">חזרה לדירה זאקופנה</div></div>
+      <a class="act-nav" href="https://waze.com/ul?q=Rezydencja+Tatry+Zakopane" target="_blank">וויז</a>
+    </div>
+  </div>
+
+  <!-- יום 5 -->
+  <div class="day-card">
+    <div class="day-header sl">
+      <div><div class="day-num">יום 5</div><div class="day-date">10/7 שישי</div></div>
+      <div class="day-title">🇸🇰 High Tatras – סלובקיה</div>
+    </div>
+    <div class="activity">
+      <div class="act-time">09:00</div>
+      <div class="act-content">
+        <div class="act-name">יציאה מזאקופנה → Bachledka</div>
+        <div class="act-note">~40 דקות נסיעה</div>
+      </div>
+    </div>
+    <div class="activity">
+      <div class="act-time">09:40</div>
+      <div class="act-content">
+        <div class="act-name">Bachledka Treetop Walk – שביל צמרות</div>
+        <div class="act-note">הליכה פנורמית מעל היער · נוף מרהיב להרי הטטרה</div>
+      </div>
+      <a class="act-nav" href="https://waze.com/ul?q=Bachledka+Treetop+Walk+Zdiar" target="_blank">וויז</a>
+    </div>
+    <div class="activity">
+      <div class="act-time">12:00</div>
+      <div class="act-content">
+        <div class="act-name">🍽️ ארוחת צהריים – Panorama Restaurant Bachledka</div>
+        <div class="act-note"><span class="act-rest">מסעדה</span> קירות זכוכית · נוף לרכס הטטרה · לא צריך לזוז מהמקום!</div>
+      </div>
+      <a class="act-nav" href="https://waze.com/ul?q=Panorama+Restaurant+Bachledka" target="_blank">וויז</a>
+    </div>
+    <div class="activity">
+      <div class="act-time">13:30</div>
+      <div class="act-content">
+        <div class="act-name">Tatranská Lomnica – Lomnický štít ⭐</div>
+        <div class="act-note">⚠️ הזמנה שבועות מראש! · רכבל ל-2,634 מ' · בית קפה מעל העננים</div>
+      </div>
+      <a class="act-nav" href="https://waze.com/ul?q=Tatranska+Lomnica+cable+car" target="_blank">וויז</a>
+    </div>
+    <div class="activity">
+      <div class="act-time">15:30</div>
+      <div class="act-content">
+        <div class="act-name">Tatrabob – מסלול מזחלות הרים</div>
+        <div class="act-note">Alpine coaster · שולטים במהירות הירידה · ממש בלומינצה</div>
+      </div>
+      <a class="act-nav" href="https://waze.com/ul?q=Tatrabob+Tatranska+Lomnica" target="_blank">וויז</a>
+    </div>
+    <div class="activity">
+      <div class="act-time">16:30</div>
+      <div class="act-content">
+        <div class="act-name">אגם Štrbské Pleso – שיט בסירות</div>
+        <div class="act-note">אגם אלפיני ציורי · 28€ לארבעה · הליכה שטוחה סביב האגם</div>
+      </div>
+      <a class="act-nav" href="https://waze.com/ul?q=Strbske+Pleso" target="_blank">וויז</a>
+    </div>
+    <div class="activity">
+      <div class="act-time">18:30</div>
+      <div class="act-content"><div class="act-name">חזרה לזאקופנה</div></div>
+      <a class="act-nav" href="https://waze.com/ul?q=Rezydencja+Tatry+Zakopane" target="_blank">וויז</a>
+    </div>
+  </div>
+
+  <!-- ZATOR SECTION -->
+  <div class="section-header">
+    <span class="section-flag">🎢</span>
+    <span class="section-title">זאטור</span>
+    <div class="section-line"></div>
+  </div>
+
+  <!-- יום 6 -->
+  <div class="day-card">
+    <div class="day-header zat">
+      <div><div class="day-num">יום 6</div><div class="day-date">11/7 שבת</div></div>
+      <div class="day-title">♨️ טרמה + נסיעה לזאטור</div>
+    </div>
+    <div class="activity">
+      <div class="act-time">09:00</div>
+      <div class="act-content">
+        <div class="act-name">צ'ק-אאוט מזאקופנה</div>
+        <div class="act-note">ציוד לרכב · יציאה לכיוון Chochołowskie Termy</div>
+      </div>
+    </div>
+    <div class="activity">
+      <div class="act-time">09:30</div>
+      <div class="act-content">
+        <div class="act-name">Chochołowskie Termy – בריכות תרמיות ⭐</div>
+        <div class="act-note">הפארק התרמי הגדול בפולין · 30 בריכות · נוף הטטרה · מגלשות + ג'קוזי</div>
+      </div>
+      <a class="act-nav" href="https://waze.com/ul?q=Chocholowskie+Termy" target="_blank">וויז</a>
+    </div>
+    <div class="activity">
+      <div class="act-time">13:00</div>
+      <div class="act-content">
+        <div class="act-name">🍽️ ארוחה בטרמה</div>
+        <div class="act-note"><span class="act-rest">מסעדה</span> מסעדה בתוך המתחם · מנות פולניות · מגיע ברוגע</div>
+      </div>
+    </div>
+    <div class="activity">
+      <div class="act-time">15:00</div>
+      <div class="act-content">
+        <div class="act-name">יציאה לזאטור</div>
+        <div class="act-note">~2.5 שעות נסיעה</div>
+      </div>
+    </div>
+    <div class="activity">
+      <div class="act-time">17:30</div>
+      <div class="act-content">
+        <div class="act-name">הגעה – Apartament The Palm 35</div>
+        <div class="act-note">Jana Pawła II 13 35 · צ'ק-אין 16:00+ · 📞 +48 696 367 477</div>
+      </div>
+      <a class="act-nav" href="https://waze.com/ul?q=Jana+Pawla+II+13+35+Zator" target="_blank">וויז</a>
+    </div>
+    <div class="activity">
+      <div class="act-time">19:00</div>
+      <div class="act-content">
+        <div class="act-name">🍽️ ארוחת ערב – Zator</div>
+        <div class="act-note"><span class="act-rest">מסעדה</span> Pizza Caffe Zator / Restauracja Promenada</div>
+      </div>
+      <a class="act-nav" href="https://waze.com/ul?q=Restaurant+Zator+Poland" target="_blank">וויז</a>
+    </div>
+  </div>
+
+  <!-- יום 7 -->
+  <div class="day-card">
+    <div class="day-header zat">
+      <div><div class="day-num">יום 7</div><div class="day-date">12/7 ראשון</div></div>
+      <div class="day-title">🎢 Energylandia – יום שלם!</div>
+    </div>
+    <div class="activity">
+      <div class="act-time">09:30</div>
+      <div class="act-content">
+        <div class="act-name">ארוחת בוקר בדירה</div>
+        <div class="act-note">להכין ולצאת רעננים לפארק</div>
+      </div>
+    </div>
+    <div class="activity">
+      <div class="act-time">10:00</div>
+      <div class="act-content">
+        <div class="act-name">Energylandia – כניסה לפארק ⭐</div>
+        <div class="act-note">⚠️ לשקול ENERGY Pass · 19 רכבות הרים · Kids Zone · Family Zone · פארק מים</div>
+      </div>
+      <a class="act-nav" href="https://waze.com/ul?q=Energylandia+Zator" target="_blank">וויז</a>
+    </div>
+    <div class="activity">
+      <div class="act-time">13:00</div>
+      <div class="act-content">
+        <div class="act-name">🍽️ ארוחת צהריים בפארק</div>
+        <div class="act-note"><span class="act-rest">מסעדה</span> מסעדות בתוך Energylandia</div>
+      </div>
+    </div>
+    <div class="activity">
+      <div class="act-time">18:00</div>
+      <div class="act-content"><div class="act-name">חזרה לדירה + ערב נינוח</div></div>
+      <a class="act-nav" href="https://waze.com/ul?q=Jana+Pawla+II+13+35+Zator" target="_blank">וויז</a>
+    </div>
+  </div>
+
+  <!-- KRAKOW SECTION -->
+  <div class="section-header">
+    <span class="section-flag">🇵🇱</span>
+    <span class="section-title">קרקוב</span>
+    <div class="section-line"></div>
+  </div>
+
+  <!-- יום 8 -->
+  <div class="day-card">
+    <div class="day-header kk">
+      <div><div class="day-num">יום 8</div><div class="day-date">13/7 שני</div></div>
+      <div class="day-title">⛏️ מכרות מלח ← קרקוב</div>
+    </div>
+    <div class="activity">
+      <div class="act-time">07:00</div>
+      <div class="act-content">
+        <div class="act-name">צ'ק-אאוט זאטור → ויייליצ'קה</div>
+        <div class="act-note">~45 דקות נסיעה</div>
+      </div>
+    </div>
+    <div class="activity">
+      <div class="act-time">09:00</div>
+      <div class="act-content">
+        <div class="act-name">🧂 מכרות מלח Wieliczka ⭐</div>
+        <div class="act-note">⚠️ הזמנה מראש חובה! · UNESCO · ~2.5 שעות · 🌡️ 14°C – להביא שכבה</div>
+      </div>
+      <a class="act-nav" href="https://waze.com/ul?q=Wieliczka+Salt+Mine" target="_blank">וויז</a>
+    </div>
+    <div class="activity">
+      <div class="act-time">12:00</div>
+      <div class="act-content">
+        <div class="act-name">🍽️ ארוחת צהריים – Pierogi MR Vincent</div>
+        <div class="act-note"><span class="act-rest">מסעדה</span> Sławkowska 3 · מהטובים בעיר לפירוגי · 30+ טעמים</div>
+      </div>
+      <a class="act-nav" href="https://waze.com/ul?q=Pierogi+MR+Vincent+Krakow+Slawkowska" target="_blank">וויז</a>
+    </div>
+    <div class="activity">
+      <div class="act-time">13:30</div>
+      <div class="act-content">
+        <div class="act-name">Be Happy Museum – מוזיאון סלפי</div>
+        <div class="act-note">Karmelicka 3 · חדרי צבע · אינסטגרם · מושלם לבנות!</div>
+      </div>
+      <a class="act-nav" href="https://waze.com/ul?q=Be+Happy+Museum+Krakow+Karmelicka+3" target="_blank">וויז</a>
+    </div>
+    <div class="activity">
+      <div class="act-time">17:00</div>
+      <div class="act-content">
+        <div class="act-name">החזרת רכב – K4 Aparthotel</div>
+        <div class="act-note">ul. Krótka 4 · חברת ONE RENT אוספת · מכאן – תחבורה ציבורית!</div>
+      </div>
+      <a class="act-nav" href="https://waze.com/ul?q=Krotka+4+Krakow" target="_blank">וויז</a>
+    </div>
+    <div class="activity">
+      <div class="act-time">18:30</div>
+      <div class="act-content">
+        <div class="act-name">כיכר השוק Rynek Główny</div>
+        <div class="act-note">הכיכר הגדולה באירופה · מוזיאון המחתרת מתחת לכיכר</div>
+      </div>
+      <a class="act-nav" href="https://waze.com/ul?q=Rynek+Glowny+Krakow" target="_blank">וויז</a>
+    </div>
+    <div class="activity">
+      <div class="act-time">20:00</div>
+      <div class="act-content">
+        <div class="act-name">🍽️ ארוחת ערב – Morskie Oko</div>
+        <div class="act-note"><span class="act-rest">מסעדה</span> פולני · בקתת הרים · מוזיקה חיה · Plac Szczepański</div>
+      </div>
+      <a class="act-nav" href="https://waze.com/ul?q=Morskie+Oko+Krakow" target="_blank">וויז</a>
+    </div>
+  </div>
+
+  <!-- יום 9 -->
+  <div class="day-card">
+    <div class="day-header kk">
+      <div><div class="day-num">יום 9</div><div class="day-date">14/7 שלישי</div></div>
+      <div class="day-title">🏰 ואוול + אטרקציות</div>
+    </div>
+    <div class="activity">
+      <div class="act-time">09:30</div>
+      <div class="act-content">
+        <div class="act-name">טירת Wawel + מערת הדרקון</div>
+        <div class="act-note">ארמון מלכים פולני · מגדל · קתדרלה · מערה חובה!</div>
+      </div>
+      <a class="act-nav" href="https://waze.com/ul?q=Wawel+Castle+Krakow" target="_blank">וויז</a>
+    </div>
+    <div class="activity">
+      <div class="act-time">12:00</div>
+      <div class="act-content">
+        <div class="act-name">🍽️ ארוחת צהריים – Well Done BBQ</div>
+        <div class="act-note"><span class="act-rest">מסעדה</span> גריל אמריקאי · בשרים · אהוב על צעירים · ליד הטירה</div>
+      </div>
+      <a class="act-nav" href="https://waze.com/ul?q=Well+Done+BBQ+Krakow" target="_blank">וויז</a>
+    </div>
+    <div class="activity">
+      <div class="act-time">13:30</div>
+      <div class="act-content">
+        <div class="act-name">Krakow Pinball Museum</div>
+        <div class="act-note">Stradomska 15 · 5 דקות מהטירה · כניסה + שחייה ללא הגבלה!</div>
+      </div>
+      <a class="act-nav" href="https://waze.com/ul?q=Krakow+Pinball+Museum+Stradomska+15" target="_blank">וויז</a>
+    </div>
+    <div class="activity">
+      <div class="act-time">15:30</div>
+      <div class="act-content">
+        <div class="act-name">House of Attractions</div>
+        <div class="act-note">רחוב Grodzka · מבוך מראות + קולנוע 7D + מבוך לייזר</div>
+      </div>
+      <a class="act-nav" href="https://waze.com/ul?q=House+of+Attractions+Grodzka+Krakow" target="_blank">וויז</a>
+    </div>
+    <div class="activity">
+      <div class="act-time">17:00</div>
+      <div class="act-content">
+        <div class="act-name">Museum of Illusions</div>
+        <div class="act-note">Straszewskiego · ניסויים בראייה ופיזיקה · אינטראקטיבי</div>
+      </div>
+      <a class="act-nav" href="https://waze.com/ul?q=Museum+of+Illusions+Krakow" target="_blank">וויז</a>
+    </div>
+    <div class="activity">
+      <div class="act-time">19:30</div>
+      <div class="act-content">
+        <div class="act-name">🍽️ ארוחת ערב – Trattoria La Famiglia</div>
+        <div class="act-note"><span class="act-rest">מסעדה</span> איטלקי ביתי · פסטה + פיצה · לב העיר העתיקה</div>
+      </div>
+      <a class="act-nav" href="https://waze.com/ul?q=Trattoria+La+Famiglia+Krakow" target="_blank">וויז</a>
+    </div>
+  </div>
+
+  <!-- יום 10 -->
+  <div class="day-card">
+    <div class="day-header kk">
+      <div><div class="day-num">יום 10</div><div class="day-date">15/7 רביעי</div></div>
+      <div class="day-title">🕍 קז'ימייז' – הרובע היהודי</div>
+    </div>
+    <div class="activity">
+      <div class="act-time">10:00</div>
+      <div class="act-content">
+        <div class="act-name">Free Walking Tour – מטריות צהובות</div>
+        <div class="act-note">בטיפ בלבד · סיור רובע יהודי · יוצא מכיכר השוק</div>
+      </div>
+      <a class="act-nav" href="https://waze.com/ul?q=Rynek+Glowny+Krakow" target="_blank">וויז</a>
+    </div>
+    <div class="activity">
+      <div class="act-time">12:00</div>
+      <div class="act-content">
+        <div class="act-name">🍽️ Zapiekanka – Plac Nowy ⭐</div>
+        <div class="act-note"><span class="act-rest">אוכל רחוב</span> "הפיצה הפולנית" · דוכנים בכיכר · ~15 PLN · חובה!</div>
+      </div>
+      <a class="act-nav" href="https://waze.com/ul?q=Plac+Nowy+Krakow+Kazimierz" target="_blank">וויז</a>
+    </div>
+    <div class="activity">
+      <div class="act-time">13:00</div>
+      <div class="act-content">
+        <div class="act-name">רחובות Szeroka + Józefa + גרפיטי</div>
+        <div class="act-note">בית כנסת הישן · בית כנסת רמ"א · גלריות · בוטיק · צילומים</div>
+      </div>
+    </div>
+    <div class="activity">
+      <div class="act-time">14:30</div>
+      <div class="act-content">
+        <div class="act-name">גשר האוהבים → מפעל שינדלר</div>
+        <div class="act-note">Father Bernatek Bridge → רובע Podgórze → מוזיאון שינדלר</div>
+      </div>
+      <a class="act-nav" href="https://waze.com/ul?q=Schindler+Factory+Museum+Krakow" target="_blank">וויז</a>
+    </div>
+    <div class="activity">
+      <div class="act-time">16:30</div>
+      <div class="act-content">
+        <div class="act-name">מוזיאון בנקסי</div>
+        <div class="act-note">Berka Joselewicza 21 · אמנות רחוב מודרנית</div>
+      </div>
+      <a class="act-nav" href="https://waze.com/ul?q=Banksy+Museum+Krakow+Berka+Joselewicza" target="_blank">וויז</a>
+    </div>
+    <div class="activity">
+      <div class="act-time">18:00</div>
+      <div class="act-content">
+        <div class="act-name">🍽️ ארוחת ערב – Hamsa</div>
+        <div class="act-note"><span class="act-rest">מסעדה</span> מזרח-תיכוני · אווירה נהדרת · Szeroka · מנות מוכרות</div>
+      </div>
+      <a class="act-nav" href="https://waze.com/ul?q=Hamsa+Restaurant+Krakow+Kazimierz" target="_blank">וויז</a>
+    </div>
+    <div class="activity">
+      <div class="act-time">20:00</div>
+      <div class="act-content">
+        <div class="act-name">Galeria Kazimierz – קניות אחרונות</div>
+        <div class="act-note">קניון בלבנים היסטוריות · קולנוע · 10 דקות הליכה מהמסעדה</div>
+      </div>
+      <a class="act-nav" href="https://waze.com/ul?q=Galeria+Kazimierz+Krakow" target="_blank">וויז</a>
+    </div>
+  </div>
+
+  <!-- יום 11 -->
+  <div class="day-card">
+    <div class="day-header kk">
+      <div><div class="day-num">יום 11</div><div class="day-date">16/7 חמישי</div></div>
+      <div class="day-title">✈️ יום הטיסה – להתראות פולין!</div>
+    </div>
+    <div class="activity">
+      <div class="act-time">02:30</div>
+      <div class="act-content">
+        <div class="act-name">⚠️ יציאה מהמלון – מונית שהוזמנה מראש!</div>
+        <div class="act-note">לסדר מונית מראש! · ~30 דקות לשדה</div>
+      </div>
+    </div>
+    <div class="activity">
+      <div class="act-time">03:30</div>
+      <div class="act-content">
+        <div class="act-name">הגעה שדה קרקוב – צ'ק-אין</div>
+      </div>
+      <a class="act-nav" href="https://waze.com/ul?q=Krakow+Airport+Balice" target="_blank">וויז</a>
+    </div>
+    <div class="activity">
+      <div class="act-time">05:40</div>
+      <div class="act-content">
+        <div class="act-name">המראה KRK → TLV</div>
+        <div class="act-note">WIZZ Air W6 2097 · אישור YW8G9T · נחיתה ~10:00</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- NOTES -->
+  <div class="notes-card">
+    <div class="notes-title">📋 הזמנות מראש – חובה!</div>
+    <div class="note-item"><span class="note-emoji">⚠️</span><span>Lomnický štít – כרטיסי רכבל לפסגה שבועות מראש! · <a href="https://www.lanovky.sk/en" target="_blank">lanovky.sk</a></span></div>
+    <div class="note-item"><span class="note-emoji">⚠️</span><span>מכרות מלח Wieliczka – <a href="https://bilety.kopalnia.pl/index.html?lang=en" target="_blank">bilety.kopalnia.pl</a> · Family Ticket × 2 · אנגלית</span></div>
+    <div class="note-item"><span class="note-emoji">⚠️</span><span>Energylandia – <a href="https://ticket.energylandia.pl/en/" target="_blank">ticket.energylandia.pl</a></span></div>
+    <div class="note-item"><span class="note-emoji">⚠️</span><span>מונית לשדה ביום 16/7 בשעה 02:30 – להזמין מראש!</span></div>
+    <div class="note-item"><span class="note-emoji">💶</span><span>מטבע: PLN בפולין · EUR בסלובקיה</span></div>
+    <div class="note-item"><span class="note-emoji">🌡️</span><span>מכרות מלח: 14°C · מערת בליאנסקה: 17°C – להביא שכבה!</span></div>
+    <div class="note-item"><span class="note-emoji">🛣️</span><span>אגרת פולין – <a href="https://autopay.pl/en" target="_blank">autopay.pl/en</a></span></div>
+    <div class="note-item"><span class="note-emoji">📞</span><span>חירום: 112</span></div>
+  </div>
+
+</div>
+
+<!-- ===== RESTAURANTS PAGE ===== -->
+<div id="page-restaurants" class="page">
+  <div class="rest-header">
+    <h2>🍽️ מסעדות מומלצות</h2>
+    <p>זאקופנה · סלובקיה · קרקוב</p>
+  </div>
+
+  <div class="country-block">
+    <div class="country-header zak"><span class="flag">🇵🇱</span>זאקופנה</div>
+
+    <div class="restaurant-card">
+      <div class="card-left"><div class="emoji">🧀</div><div><div class="card-name">Karczma na Chełmie</div><div class="card-type">פונדק עץ · Oscypek · Myślenice (בדרך)</div></div></div>
+      <div class="rest-nav-btns">
+        <a class="nav-btn" href="https://waze.com/ul?q=Karczma+na+Chelm+Myslenice" target="_blank">🗺️ וויז</a>
+        <a class="nav-btn-g" href="https://maps.google.com/?q=Karczma+na+Chelm+Myslenice" target="_blank">📍 גוגל</a>
+      </div>
+    </div>
+
+    <div class="restaurant-card">
+      <div class="card-left"><div class="emoji">🏔️</div><div><div class="card-name">מסעדות Krupówki</div><div class="card-type">מדרחוב ראשי · מגוון · אווירה הררית</div></div></div>
+      <div class="rest-nav-btns">
+        <a class="nav-btn" href="https://waze.com/ul?q=Krupowki+Zakopane" target="_blank">🗺️ וויז</a>
+        <a class="nav-btn-g" href="https://maps.google.com/?q=Krupowki+Zakopane" target="_blank">📍 גוגל</a>
+      </div>
+    </div>
+
+    <div class="restaurant-card">
+      <div class="card-left"><div class="emoji">🍽️</div><div><div class="card-name">Karczma Pasterska – Kościelisko</div><div class="card-type">פולני מסורתי · ליד עמק קושצ'יליסקה</div></div></div>
+      <div class="rest-nav-btns">
+        <a class="nav-btn" href="https://waze.com/ul?q=Karczma+Pasterska+Koscielisko" target="_blank">🗺️ וויז</a>
+        <a class="nav-btn-g" href="https://maps.google.com/?q=Karczma+Pasterska+Koscielisko" target="_blank">📍 גוגל</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="country-block">
+    <div class="country-header sl"><span class="flag">🇸🇰</span>סלובקיה – High Tatras</div>
+
+    <div class="restaurant-card">
+      <div class="card-left"><div class="emoji">🌄</div><div><div class="card-name">Panorama Restaurant Bachledka</div><div class="card-type">קירות זכוכית · נוף לטטרה · הגשה עצמית</div></div></div>
+      <div class="rest-nav-btns">
+        <a class="nav-btn" href="https://waze.com/ul?q=Bachledka+Panorama+Restaurant" target="_blank">🗺️ וויז</a>
+        <a class="nav-btn-g" href="https://maps.google.com/?q=Bachledka+Panorama+Restaurant" target="_blank">📍 גוגל</a>
+      </div>
+    </div>
+
+    <div class="restaurant-card">
+      <div class="card-left"><div class="emoji">🎸</div><div><div class="card-name">מסעדת הקדילאק – Lomnica</div><div class="card-type">קדילאק מהתקרה · המבורגרים + סלובקי · נוער!</div></div></div>
+      <div class="rest-nav-btns">
+        <a class="nav-btn" href="https://waze.com/ul?q=Tatranska+Lomnica+restaurant" target="_blank">🗺️ וויז</a>
+        <a class="nav-btn-g" href="https://maps.google.com/?q=Tatranska+Lomnica+restaurant+Slovakia" target="_blank">📍 גוגל</a>
+      </div>
+    </div>
+
+    <div class="restaurant-card">
+      <div class="card-left"><div class="emoji">🏡</div><div><div class="card-name">Koliba Starý Smokovec</div><div class="card-type">קוליבה אותנטית · פולקלור · Bryndzové Halušky</div></div></div>
+      <div class="rest-nav-btns">
+        <a class="nav-btn" href="https://waze.com/ul?q=Koliba+Stary+Smokovec" target="_blank">🗺️ וויז</a>
+        <a class="nav-btn-g" href="https://maps.google.com/?q=Koliba+Stary+Smokovec+Slovakia" target="_blank">📍 גוגל</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="country-block">
+    <div class="country-header kk"><span class="flag">🇵🇱</span>קרקוב</div>
+
+    <div class="restaurant-card">
+      <div class="card-left"><div class="emoji">🥟</div><div><div class="card-name">Pierogi MR Vincent</div><div class="card-type">פירוגי · 30+ טעמים · Sławkowska 3</div></div></div>
+      <div class="rest-nav-btns">
+        <a class="nav-btn" href="https://waze.com/ul?q=Pierogi+MR+Vincent+Krakow" target="_blank">🗺️ וויז</a>
+        <a class="nav-btn-g" href="https://maps.google.com/?q=Pierogi+MR+Vincent+Krakow" target="_blank">📍 גוגל</a>
+      </div>
+    </div>
+
+    <div class="restaurant-card">
+      <div class="card-left"><div class="emoji">🥩</div><div><div class="card-name">Well Done BBQ</div><div class="card-type">גריל אמריקאי · בשרים · ליד ואוול</div></div></div>
+      <div class="rest-nav-btns">
+        <a class="nav-btn" href="https://waze.com/ul?q=Well+Done+BBQ+Krakow" target="_blank">🗺️ וויז</a>
+        <a class="nav-btn-g" href="https://maps.google.com/?q=Well+Done+BBQ+Krakow" target="_blank">📍 גוגל</a>
+      </div>
+    </div>
+
+    <div class="restaurant-card">
+      <div class="card-left"><div class="emoji">🍝</div><div><div class="card-name">Trattoria La Famiglia</div><div class="card-type">איטלקי ביתי · פסטה + פיצה · עיר עתיקה</div></div></div>
+      <div class="rest-nav-btns">
+        <a class="nav-btn" href="https://waze.com/ul?q=Trattoria+La+Famiglia+Krakow" target="_blank">🗺️ וויז</a>
+        <a class="nav-btn-g" href="https://maps.google.com/?q=Trattoria+La+Famiglia+Krakow" target="_blank">📍 גוגל</a>
+      </div>
+    </div>
+
+    <div class="restaurant-card">
+      <div class="card-left"><div class="emoji">🧆</div><div><div class="card-name">Hamsa</div><div class="card-type">מזרח-תיכוני · Kazimierz · אווירה נהדרת</div></div></div>
+      <div class="rest-nav-btns">
+        <a class="nav-btn" href="https://waze.com/ul?q=Hamsa+Restaurant+Krakow" target="_blank">🗺️ וויז</a>
+        <a class="nav-btn-g" href="https://maps.google.com/?q=Hamsa+Restaurant+Krakow+Kazimierz" target="_blank">📍 גוגל</a>
+      </div>
+    </div>
+
+    <div class="restaurant-card">
+      <div class="card-left"><div class="emoji">🍕</div><div><div class="card-name">Zapiekanka – Plac Nowy</div><div class="card-type">אוכל רחוב · "פיצה פולנית" · ~15 PLN · חובה!</div></div></div>
+      <div class="rest-nav-btns">
+        <a class="nav-btn" href="https://waze.com/ul?q=Plac+Nowy+Krakow" target="_blank">🗺️ וויז</a>
+        <a class="nav-btn-g" href="https://maps.google.com/?q=Plac+Nowy+Krakow" target="_blank">📍 גוגל</a>
+      </div>
+    </div>
+
+    <div class="restaurant-card">
+      <div class="card-left"><div class="emoji">🏠</div><div><div class="card-name">Morskie Oko Krakow</div><div class="card-type">פולני · בקתת הרים · מוזיקה חיה · Plac Szczepański</div></div></div>
+      <div class="rest-nav-btns">
+        <a class="nav-btn" href="https://waze.com/ul?q=Morskie+Oko+Krakow" target="_blank">🗺️ וויז</a>
+        <a class="nav-btn-g" href="https://maps.google.com/?q=Morskie+Oko+Krakow" target="_blank">📍 גוגל</a>
+      </div>
+    </div>
+
+    <div class="restaurant-card">
+      <div class="card-left"><div class="emoji">🚚</div><div><div class="card-name">Judah Food Market</div><div class="card-type">משאיות אוכל · המבורגרים · צ'יפס בלגי · Kazimierz</div></div></div>
+      <div class="rest-nav-btns">
+        <a class="nav-btn" href="https://waze.com/ul?q=Judah+Food+Market+Krakow+Kazimierz" target="_blank">🗺️ וויז</a>
+        <a class="nav-btn-g" href="https://maps.google.com/?q=Judah+Food+Market+Krakow" target="_blank">📍 גוגל</a>
+      </div>
+    </div>
+
+    <div class="restaurant-card">
+      <div class="card-left"><div class="emoji">🍜</div><div><div class="card-name">Edo Fusion Ramen</div><div class="card-type">ראמן · יפני-תאילנדי · הטוב בעיר</div></div></div>
+      <div class="rest-nav-btns">
+        <a class="nav-btn" href="https://waze.com/ul?q=Edo+Fusion+Krakow" target="_blank">🗺️ וויז</a>
+        <a class="nav-btn-g" href="https://maps.google.com/?q=Edo+Fusion+Ramen+Krakow" target="_blank">📍 גוגל</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="rest-note">💡 לחץ "וויז" לניווט · "גוגל" לגוגל מפות</div>
+</div>
+
+<!-- ===== ATTRACTIONS PAGE ===== -->
+<div id="page-attractions" class="page">
+  <div class="hero">
+    <div class="hero-flag">🎯</div>
+    <h1>אטרקציות מומלצות</h1>
+    <p>זאקופנה · סלובקיה · זאטור · קרקוב</p>
+    <div class="hero-tags">
+      <span class="tag">🎢 פארקים</span>
+      <span class="tag">⛰️ הרים</span>
+      <span class="tag">🏰 היסטוריה</span>
+      <span class="tag">🎮 כיף</span>
+    </div>
+  </div>
+
+  <div class="att-section"><span class="att-section-flag">🇵🇱</span><span class="att-section-title">זאקופנה + סביבה</span><div class="att-section-line"></div></div>
+
+  <div class="att-card">
+    <div class="att-top"><div class="att-emoji">♨️</div><div><div class="att-name">Chochołowskie Termy <span class="att-badge att-badge-kids">ילדים</span> <span class="att-badge att-badge-pop">פופולרי</span></div><div class="att-loc">📍 20 דקות מזאקופנה</div></div></div>
+    <div class="att-desc">הפארק התרמי הגדול בפולין · 30 בריכות מים תרמיים · מגלשות · ג'קוזי · נוף הטטרה · מושלם לכל הגילאים.</div>
+    <div class="att-actions">
+      <a class="att-btn-nav" href="https://waze.com/ul?q=Chocholowskie+Termy" target="_blank">🗺️ וויז</a>
+      <a class="att-btn-gmap" href="https://maps.google.com/?q=Chocholowskie+Termy" target="_blank">📍 גוגל</a>
+      <a class="att-btn-book" href="https://www.termy.pl" target="_blank">🌐 אתר</a>
+    </div>
+  </div>
+
+  <div class="att-card">
+    <div class="att-top"><div class="att-emoji">⛰️</div><div><div class="att-name">הר Gubałówka <span class="att-badge att-badge-pop">פופולרי</span></div><div class="att-loc">📍 זאקופנה מרכז</div></div></div>
+    <div class="att-desc">רכבל ל-1,120 מ' · נוף פנורמי על הטטרה · Alpine coaster · מגלשות · טיולי הרים · מסעדות עם נוף.</div>
+    <div class="att-actions">
+      <a class="att-btn-nav" href="https://waze.com/ul?q=Parking+Gubalowka+Zakopane" target="_blank">🗺️ וויז</a>
+      <a class="att-btn-gmap" href="https://maps.google.com/?q=Gubalowka+Zakopane" target="_blank">📍 גוגל</a>
+    </div>
+  </div>
+
+  <div class="att-card">
+    <div class="att-top"><div class="att-emoji">🚣</div><div><div class="att-name">Rafting Dunajec <span class="att-badge att-badge-kids">ילדים</span></div><div class="att-loc">📍 45 דקות מזאקופנה</div></div></div>
+    <div class="att-desc">שייט בסירות עץ מסורתיות בקניון מרהיב על גבול פולין-סלובקיה · ~2 שעות · מתאים מגיל 3.</div>
+    <div class="att-actions">
+      <a class="att-btn-nav" href="https://waze.com/ul?q=Dunajec+river+rafting+Sromowce" target="_blank">🗺️ וויז</a>
+      <a class="att-btn-gmap" href="https://maps.google.com/?q=Dunajec+Rafting+Sromowce+Nizne" target="_blank">📍 גוגל</a>
+    </div>
+  </div>
+
+  <div class="att-card">
+    <div class="att-top"><div class="att-emoji">🪂</div><div><div class="att-name">Tyrolka Czorsztyn <span class="att-badge att-badge-kids">ילדים</span></div><div class="att-loc">📍 אזור אגם Dunajec</div></div></div>
+    <div class="att-desc">זיפ-ליין מרהיב מעל הנהר · עיגון לחגורה וטיסה! · מתאים לכל הגילאים.</div>
+    <div class="att-actions">
+      <a class="att-btn-nav" href="https://waze.com/ul?q=Tyrolka+Czorsztyn+Nad+Woda" target="_blank">🗺️ וויז</a>
+      <a class="att-btn-gmap" href="https://maps.google.com/?q=Tyrolka+Czorsztyn+Nad+Woda" target="_blank">📍 גוגל</a>
+    </div>
+  </div>
+
+  <div class="att-card">
+    <div class="att-top"><div class="att-emoji">🌲</div><div><div class="att-name">Brama w Gorce – שביל צמרות <span class="att-badge att-badge-kids">ילדים</span></div><div class="att-loc">📍 אזור Czorsztyn</div></div></div>
+    <div class="att-desc">מרכז טבע ויזואלי · הליכה בגשר מעל צמרות העצים · נוף מדהים · מתאים לכל הגילאים.</div>
+    <div class="att-actions">
+      <a class="att-btn-nav" href="https://waze.com/ul?q=Brama+w+Gorce+Centrum+Przyrodniczo" target="_blank">🗺️ וויז</a>
+      <a class="att-btn-gmap" href="https://maps.google.com/?q=Brama+w+Gorce+Centrum+Przyrodniczo-Edukacyjne" target="_blank">📍 גוגל</a>
+    </div>
+  </div>
+
+  <div class="att-section"><span class="att-section-flag">🇸🇰</span><span class="att-section-title">סלובקיה – High Tatras</span><div class="att-section-line"></div></div>
+
+  <div class="att-card">
+    <div class="att-top"><div class="att-emoji">⛰️</div><div><div class="att-name">Lomnický štít – 2,634 מ' <span class="att-badge att-badge-pre">⚠️ מראש</span></div><div class="att-loc">📍 Tatranská Lomnica</div></div></div>
+    <div class="att-desc">רכבל לפסגה השנייה בגובהה בסלובקיה · בית קפה מעל העננים (Dedo) · נוף עוצר נשימה. חובה להזמין שבועות מראש!</div>
+    <div class="att-actions">
+      <a class="att-btn-book" href="https://www.lanovky.sk/en" target="_blank">🎟️ הזמנה</a>
+      <a class="att-btn-nav" href="https://waze.com/ul?q=Tatranska+Lomnica+cable+car" target="_blank">🗺️ וויז</a>
+      <a class="att-btn-gmap" href="https://maps.google.com/?q=Tatranska+Lomnica+Lomnicke+Sedlo" target="_blank">📍 גוגל</a>
+    </div>
+  </div>
+
+  <div class="att-card">
+    <div class="att-top"><div class="att-emoji">🌲</div><div><div class="att-name">Bachledka Treetop Walk <span class="att-badge att-badge-kids">ילדים</span></div><div class="att-loc">📍 40 דקות מזאקופנה</div></div></div>
+    <div class="att-desc">שביל הליכה פנורמי מעל היער + מגלשות ארוכות + אוכל עם נוף. הכל באותו מקום!</div>
+    <div class="att-actions">
+      <a class="att-btn-book" href="https://bachledka.sk/en" target="_blank">🌐 אתר</a>
+      <a class="att-btn-nav" href="https://waze.com/ul?q=Bachledka+Treetop+Walk+Zdiar" target="_blank">🗺️ וויז</a>
+      <a class="att-btn-gmap" href="https://maps.google.com/?q=Bachledka+Treetop+Walk+Zdiar+Slovakia" target="_blank">📍 גוגל</a>
+    </div>
+  </div>
+
+  <div class="att-card">
+    <div class="att-top"><div class="att-emoji">🏔️</div><div><div class="att-name">אגם Štrbské Pleso <span class="att-badge att-badge-pop">פופולרי</span></div><div class="att-loc">📍 High Tatras</div></div></div>
+    <div class="att-desc">אגם אלפיני ציורי · שיט בסירות משוטים (28€ לארבעה) · הליכה שטוחה מוצלת · מלונות יוקרה.</div>
+    <div class="att-actions">
+      <a class="att-btn-nav" href="https://waze.com/ul?q=Strbske+Pleso" target="_blank">🗺️ וויז</a>
+      <a class="att-btn-gmap" href="https://maps.google.com/?q=Strbske+Pleso+Slovakia" target="_blank">📍 גוגל</a>
+    </div>
+  </div>
+
+  <div class="att-card">
+    <div class="att-top"><div class="att-emoji">🛷</div><div><div class="att-name">Tatrabob – מגלשת בובסלד <span class="att-badge att-badge-kids">ילדים</span></div><div class="att-loc">📍 Tatranská Lomnica</div></div></div>
+    <div class="att-desc">Alpine coaster – מגלשת מתכת עם בלמים. שולטים במהירות הירידה. ריגוש שיא!</div>
+    <div class="att-actions">
+      <a class="att-btn-nav" href="https://waze.com/ul?q=Tatrabob+Tatranska+Lomnica" target="_blank">🗺️ וויז</a>
+      <a class="att-btn-gmap" href="https://maps.google.com/?q=Tatrabob+Tatranska+Lomnica+Slovakia" target="_blank">📍 גוגל</a>
+    </div>
+  </div>
+
+  <div class="att-card">
+    <div class="att-top"><div class="att-emoji">🦇</div><div><div class="att-name">מערת בליאנסקה (Belianska Cave)</div><div class="att-loc">📍 High Tatras</div></div></div>
+    <div class="att-desc">מערת נטיפים יפהפייה · 🌡️ 17°C בפנים – להביא שכבה! · סיור ~1 שעה.</div>
+    <div class="att-actions">
+      <a class="att-btn-nav" href="https://waze.com/ul?q=Belianska+Cave+Slovakia" target="_blank">🗺️ וויז</a>
+      <a class="att-btn-gmap" href="https://maps.google.com/?q=Belianska+Cave+Tatry+Slovakia" target="_blank">📍 גוגל</a>
+    </div>
+  </div>
+
+  <div class="att-card">
+    <div class="att-top"><div class="att-emoji">🎮</div><div><div class="att-name">Tricklandia <span class="att-badge att-badge-kids">ילדים</span></div><div class="att-loc">📍 Starý Smokovec</div></div></div>
+    <div class="att-desc">גלריית אשליות אופטיות · חדרים אינטראקטיביים · ישראלים מטורפים עליו · פנורמה לצילום!</div>
+    <div class="att-actions">
+      <a class="att-btn-nav" href="https://waze.com/ul?q=Tricklandia+Stary+Smokovec" target="_blank">🗺️ וויז</a>
+      <a class="att-btn-gmap" href="https://maps.google.com/?q=Tricklandia+Stary+Smokovec+Slovakia" target="_blank">📍 גוגל</a>
+    </div>
+  </div>
+
+  <div class="att-section"><span class="att-section-flag">🇵🇱</span><span class="att-section-title">זאטור</span><div class="att-section-line"></div></div>
+
+  <div class="att-card">
+    <div class="att-top"><div class="att-emoji">🎢</div><div><div class="att-name">Energylandia <span class="att-badge att-badge-pop">פופולרי</span> <span class="att-badge att-badge-pre">⚠️ מראש</span></div><div class="att-loc">📍 5 דקות מהדירה בזאטור</div></div></div>
+    <div class="att-desc">הפארק הגדול בפולין · 19 רכבות הרים! · Kids Zone · Family Zone · פארק מים. יום שלם לכל הגילאים.</div>
+    <div class="att-actions">
+      <a class="att-btn-book" href="https://ticket.energylandia.pl/en/" target="_blank">🎟️ הזמנה</a>
+      <a class="att-btn-nav" href="https://waze.com/ul?q=Energylandia+Zator" target="_blank">🗺️ וויז</a>
+      <a class="att-btn-gmap" href="https://maps.google.com/?q=Energylandia+Zator+Poland" target="_blank">📍 גוגל</a>
+    </div>
+  </div>
+
+  <div class="att-section"><span class="att-section-flag">🇵🇱</span><span class="att-section-title">קרקוב</span><div class="att-section-line"></div></div>
+
+  <div class="att-card">
+    <div class="att-top"><div class="att-emoji">🧂</div><div><div class="att-name">מכרות מלח Wieliczka <span class="att-badge att-badge-pop">פופולרי</span> <span class="att-badge att-badge-pre">⚠️ מראש</span></div><div class="att-loc">📍 15 דקות מקרקוב</div></div></div>
+    <div class="att-desc">UNESCO · קתדרלה תת-קרקעית במלח ב-135 מ' עומק · ~2.5 שעות סיור · 🌡️ 14°C. להזמין מראש!</div>
+    <div class="att-actions">
+      <a class="att-btn-book" href="https://bilety.kopalnia.pl/index.html?lang=en" target="_blank">🎟️ הזמנה</a>
+      <a class="att-btn-nav" href="https://waze.com/ul?q=Wieliczka+Salt+Mine" target="_blank">🗺️ וויז</a>
+      <a class="att-btn-gmap" href="https://maps.google.com/?q=Wieliczka+Salt+Mine+Poland" target="_blank">📍 גוגל</a>
+    </div>
+  </div>
+
+  <div class="att-card">
+    <div class="att-top"><div class="att-emoji">🏰</div><div><div class="att-name">טירת Wawel + מערת הדרקון <span class="att-badge att-badge-pop">פופולרי</span></div><div class="att-loc">📍 לב קרקוב</div></div></div>
+    <div class="att-desc">ארמון המלכים הפולנים · קתדרלה · תצפית על העיר · מערת הדרקון – חובה לנוער!</div>
+    <div class="att-actions">
+      <a class="att-btn-nav" href="https://waze.com/ul?q=Wawel+Castle+Krakow" target="_blank">🗺️ וויז</a>
+      <a class="att-btn-gmap" href="https://maps.google.com/?q=Wawel+Castle+Krakow+Poland" target="_blank">📍 גוגל</a>
+    </div>
+  </div>
+
+  <div class="att-card">
+    <div class="att-top"><div class="att-emoji">🤳</div><div><div class="att-name">Be Happy Museum <span class="att-badge att-badge-kids">ילדים</span></div><div class="att-loc">📍 Karmelicka 3 · 7 דקות מK4</div></div></div>
+    <div class="att-desc">מוזיאון סלפי צבעוני · חדרים אינטראקטיביים · TikTok ואינסטגרם. מושלם לבנות 10 ו-14!</div>
+    <div class="att-actions">
+      <a class="att-btn-nav" href="https://waze.com/ul?q=Be+Happy+Museum+Krakow+Karmelicka+3" target="_blank">🗺️ וויז</a>
+      <a class="att-btn-gmap" href="https://maps.google.com/?q=Be+Happy+Museum+Krakow" target="_blank">📍 גוגל</a>
+    </div>
+  </div>
+
+  <div class="att-card">
+    <div class="att-top"><div class="att-emoji">🕹️</div><div><div class="att-name">Krakow Pinball Museum <span class="att-badge att-badge-kids">ילדים</span></div><div class="att-loc">📍 Stradomska 15</div></div></div>
+    <div class="att-desc">עשרות מכונות פינבול + ארקייד וינטג' · כרטיס אחד = משחק ללא הגבלה. 5 דקות מואוול.</div>
+    <div class="att-actions">
+      <a class="att-btn-nav" href="https://waze.com/ul?q=Krakow+Pinball+Museum+Stradomska+15" target="_blank">🗺️ וויז</a>
+      <a class="att-btn-gmap" href="https://maps.google.com/?q=Krakow+Pinball+Museum" target="_blank">📍 גוגל</a>
+    </div>
+  </div>
+
+  <div class="att-card">
+    <div class="att-top"><div class="att-emoji">🪞</div><div><div class="att-name">House of Attractions <span class="att-badge att-badge-kids">ילדים</span></div><div class="att-loc">📍 רחוב Grodzka</div></div></div>
+    <div class="att-desc">מבוך מראות + קולנוע 7D + מבוך לייזר. חוויה אחת גדולה לכל המשפחה.</div>
+    <div class="att-actions">
+      <a class="att-btn-nav" href="https://waze.com/ul?q=House+of+Attractions+Grodzka+Krakow" target="_blank">🗺️ וויז</a>
+      <a class="att-btn-gmap" href="https://maps.google.com/?q=House+of+Attractions+Grodzka+Krakow" target="_blank">📍 גוגל</a>
+    </div>
+  </div>
+
+  <div class="att-card">
+    <div class="att-top"><div class="att-emoji">🎭</div><div><div class="att-name">Museum of Illusions</div><div class="att-loc">📍 Straszewskiego</div></div></div>
+    <div class="att-desc">ניסויים בראייה ופיזיקה · אינטראקטיבי לחלוטין · מתאים לנוער.</div>
+    <div class="att-actions">
+      <a class="att-btn-nav" href="https://waze.com/ul?q=Museum+of+Illusions+Krakow" target="_blank">🗺️ וויז</a>
+      <a class="att-btn-gmap" href="https://maps.google.com/?q=Museum+of+Illusions+Krakow" target="_blank">📍 גוגל</a>
+    </div>
+  </div>
+
+  <div class="att-card">
+    <div class="att-top"><div class="att-emoji">🕍</div><div><div class="att-name">קז'ימייז' – הרובע היהודי <span class="att-badge att-badge-pop">פופולרי</span></div><div class="att-loc">📍 ליד K4 Aparthotel</div></div></div>
+    <div class="att-desc">בתי כנסת היסטוריים · מוזיאון · מפעל שינדלר · Plac Nowy · גרפיטי · מסעדות. רובע שלם לבלות בו יום.</div>
+    <div class="att-actions">
+      <a class="att-btn-nav" href="https://waze.com/ul?q=Kazimierz+Krakow" target="_blank">🗺️ וויז</a>
+      <a class="att-btn-gmap" href="https://maps.google.com/?q=Kazimierz+Jewish+Quarter+Krakow" target="_blank">📍 גוגל</a>
+    </div>
+  </div>
+
+  <div class="att-card">
+    <div class="att-top"><div class="att-emoji">🎨</div><div><div class="att-name">מוזיאון בנקסי</div><div class="att-loc">📍 Berka Joselewicza 21</div></div></div>
+    <div class="att-desc">אמנות רחוב מודרנית · גרפיטי · מרתק לנוער.</div>
+    <div class="att-actions">
+      <a class="att-btn-nav" href="https://waze.com/ul?q=Banksy+Museum+Krakow+Berka+Joselewicza" target="_blank">🗺️ וויז</a>
+      <a class="att-btn-gmap" href="https://maps.google.com/?q=Banksy+Museum+Krakow" target="_blank">📍 גוגל</a>
+    </div>
+  </div>
+
+  <div style="text-align:center; padding:16px; font-size:11px; color:var(--sub);">⚠️ = דורש הזמנה מראש</div>
+</div>
+
+<!-- ===== SHOPPING PAGE ===== -->
+<div id="page-shopping" class="page">
+  <div class="hero">
+    <div class="hero-flag">🛒</div>
+    <h1>מה לטעום ולקנות</h1>
+    <p>זאקופנה · סלובקיה · קרקוב</p>
+    <div class="hero-tags">
+      <span class="tag">🧀 גבינות</span>
+      <span class="tag">🍫 מתוקים</span>
+      <span class="tag">🥐 אפייה</span>
+      <span class="tag">🎁 מזכרות</span>
+    </div>
+  </div>
+
+  <div class="shop-section"><span class="shop-section-flag">🇵🇱</span><span class="shop-section-title">זאקופנה – לטעום ברחוב</span><div class="shop-section-line"></div></div>
+
+  <div class="shop-card">
+    <div class="shop-card-header"><div class="shop-emoji">🧀</div><div><div class="shop-name">Oscypek – גבינה מעושנת ⭐</div><div class="shop-sub">חובה מוחלטת!</div></div></div>
+    <div class="shop-desc">גבינת כבשים מעושנת צלויה על גריל רחוב עם ריבת חמוציות. טעם כמו חלומי מעושן פרמיום. בכל הדוכנים ב-Krupówki.</div>
+    <div class="shop-tip">💡 חפשו דוכנים עם גריל פעיל – לאכול חם!</div>
+    <div class="shop-price">~15–20 PLN</div>
+  </div>
+
+  <div class="shop-card">
+    <div class="shop-card-header"><div class="shop-emoji">🍡</div><div><div class="shop-name">Kürtőskalács – מאפה על שיפוד</div><div class="shop-sub">ריח מדהים שמוביל אליו</div></div></div>
+    <div class="shop-desc">בצק מגולגל על שיפוד, נאפה על גחלים, מצופה סוכר/קינמון/שקדים. גם ממולא גלידה. דוכני רחוב בכל הכיכרות.</div>
+    <div class="shop-price">~15–20 PLN</div>
+  </div>
+
+  <div class="shop-card">
+    <div class="shop-card-header"><div class="shop-emoji">🥐</div><div><div class="shop-name">Precel Gorący – פרצל חם ממולא</div><div class="shop-sub">סניפים בכל העיר</div></div></div>
+    <div class="shop-desc">פרצל פולני חם ממולא גבינה/בשר/ירקות. מנה מהירה ומשביעה. שרשרת עם סניפים רבים בזאקופנה ובקרקוב.</div>
+    <div class="shop-price">~10–15 PLN</div>
+  </div>
+
+  <div class="shop-section"><span class="shop-section-flag">🇸🇰</span><span class="shop-section-title">סלובקיה – לטעום</span><div class="shop-section-line"></div></div>
+
+  <div class="shop-card">
+    <div class="shop-card-header"><div class="shop-emoji">🥟</div><div><div class="shop-name">Bryndzové Halušky – המנה הלאומית</div><div class="shop-sub">מנת הסלובקים</div></div></div>
+    <div class="shop-desc">נטיפי בצק עם גבינת כבשים (Bryndza) ובייקון. פחמימות + גבינה = אושר. להזמין בכל קוליבה.</div>
+    <div class="shop-tip">💡 Koliba Starý Smokovec – הטובים באזור</div>
+    <div class="shop-price">~8–12€</div>
+  </div>
+
+  <div class="shop-card">
+    <div class="shop-card-header"><div class="shop-emoji">🍺</div><div><div class="shop-name">Kofola – קולה סלובקית</div><div class="shop-sub">מהתקופה הקומוניסטית</div></div></div>
+    <div class="shop-desc">תחליף הקולה הסלובקי · פחות מתוק, עשבוני יותר. "Kofola on tap" בבר – חוויה מקומית.</div>
+    <div class="shop-price">~1.5€ בכוס</div>
+  </div>
+
+  <div class="shop-section"><span class="shop-section-flag">🇸🇰</span><span class="shop-section-title">סלובקיה – לקנות הביתה</span><div class="shop-section-line"></div></div>
+
+  <div class="shop-card">
+    <div class="shop-card-header"><div class="shop-emoji">🍫</div><div><div class="shop-name">Horalky – ויפר פיסטוק/שוקולד</div><div class="shop-sub">סמל הטטרה</div></div></div>
+    <div class="shop-desc">ויפר קלאסי עם מילוי פיסטוק ואדלוואיס על האריזה. מושלם כמזכרת זולה ומשמחת.</div>
+    <div class="shop-where">📍 בכל סופר · Tesco / Kaufland</div>
+    <div class="shop-price">~0.5€</div>
+  </div>
+
+  <div class="shop-card">
+    <div class="shop-card-header"><div class="shop-emoji">☕</div><div><div class="shop-name">Kávenky – ויפר קפה ⭐</div><div class="shop-sub">הקלאסיקה הכי אהובה</div></div></div>
+    <div class="shop-desc">4 שכבות ויפר עם מילוי קפה ואגוזים. "הטעים שאכלתי בחיים" – ביקורת אנגלים. לקנות כמה קופסאות!</div>
+    <div class="shop-where">📍 בכל סופר</div>
+    <div class="shop-price">~0.8€</div>
+  </div>
+
+  <div class="shop-card">
+    <div class="shop-card-header"><div class="shop-emoji">🍪</div><div><div class="shop-name">Fidorka – ויפר שוקולד בטעמים</div><div class="shop-sub">כל צבע – טעם אחר</div></div></div>
+    <div class="shop-desc">ויפר עגול מצופה שוקולד: אדום=אגוזים כהה, ירוק=חלב, כחול=קוקוס, חום=מריר.</div>
+    <div class="shop-where">📍 בכל סופר</div>
+    <div class="shop-price">~0.5€ ליחידה</div>
+  </div>
+
+  <div class="shop-section"><span class="shop-section-flag">🇵🇱</span><span class="shop-section-title">קרקוב – לטעום</span><div class="shop-section-line"></div></div>
+
+  <div class="shop-card">
+    <div class="shop-card-header"><div class="shop-emoji">🥟</div><div><div class="shop-name">פירוגי – כיסוני בצק פולניים ⭐</div><div class="shop-sub">חובה!</div></div></div>
+    <div class="shop-desc">ממולאים: גבינה+תפוחי אדמה, בשר, פירות יער, שוקולד. MR Vincent הטוב ביותר. זולים ומשביעים.</div>
+    <div class="shop-tip">💡 Pierogi MR Vincent – Sławkowska 3</div>
+    <div class="shop-price">~15–25 PLN לצלחת</div>
+  </div>
+
+  <div class="shop-card">
+    <div class="shop-card-header"><div class="shop-emoji">🍩</div><div><div class="shop-name">Pączki – סופגניות פולניות</div><div class="shop-sub">שונות לחלוטין מישראלי</div></div></div>
+    <div class="shop-desc">ממולאות ריבת ורדים עם סוכר אבקה. קלות יותר מסופגניות ישראליות. Pączkarnia Dobra בקרקוב.</div>
+    <div class="shop-price">~3–5 PLN ליחידה</div>
+  </div>
+
+  <div class="shop-section"><span class="shop-section-flag">🇵🇱</span><span class="shop-section-title">קרקוב – לקנות הביתה</span><div class="shop-section-line"></div></div>
+
+  <div class="shop-card">
+    <div class="shop-card-header"><div class="shop-emoji">🍫</div><div><div class="shop-name">E. Wedel – שוקולד פולני קלאסי ⭐</div><div class="shop-sub">מ-1851</div></div></div>
+    <div class="shop-desc">המוצר האייקוני: "Ptasie Mleczko" (חלב ציפור) – קוביות שוקולד עם מילוי מרנג. מתנה מושלמת.</div>
+    <div class="shop-where">📍 כל סופר + חנות Wedel בקרקוב</div>
+    <div class="shop-price">~10–20 PLN לקופסה</div>
+  </div>
+
+  <div class="shop-card">
+    <div class="shop-card-header"><div class="shop-emoji">🍬</div><div><div class="shop-name">Krówki – ממתק חלב פולני</div><div class="shop-sub">מתנה קטנה ואיכותית</div></div></div>
+    <div class="shop-desc">ממתק פולני קלאסי עשוי חלב מרוכז עם טעם קרמל. עוטפים בנייר לבן. בכל סופר.</div>
+    <div class="shop-price">~5–8 PLN לשקית</div>
+  </div>
+
+  <div class="shop-card">
+    <div class="shop-card-header"><div class="shop-emoji">🧂</div><div><div class="shop-name">מלח ממכרות Wieliczka</div><div class="shop-sub">מזכרת ייחודית</div></div></div>
+    <div class="shop-desc">מלח סלע ורוד מהמכרות. צנצנות נחמדות במגוון גדלים. מתנה שאנשים אוהבים לקבל!</div>
+    <div class="shop-where">📍 חנות מזכרות בסיום הסיור</div>
+    <div class="shop-price">~20–40 PLN</div>
+  </div>
+
+  <div class="shop-card">
+    <div class="shop-card-header"><div class="shop-emoji">🛍️</div><div><div class="shop-name">קניון Galeria Krakowska</div><div class="shop-sub">מותגים בינלאומיים</div></div></div>
+    <div class="shop-desc">Zara, H&M, Pull&Bear, Victoria's Secret וכו'. צמוד לתחנת הרכבת. 10 דקות מהמלון ביום 8.</div>
+    <div class="shop-where">📍 ליד תחנת הרכבת קרקוב</div>
+    <a class="att-btn-nav" href="https://waze.com/ul?q=Galeria+Krakowska+Krakow" target="_blank" style="display:inline-block;margin-top:8px;font-size:11px;padding:4px 10px;border-radius:12px;">🗺️ וויז</a>
+    <a class="att-btn-gmap" href="https://maps.google.com/?q=Galeria+Krakowska+Krakow" target="_blank" style="display:inline-block;margin-top:8px;font-size:11px;padding:4px 10px;border-radius:12px;">📍 גוגל</a>
+  </div>
+
+  <div style="text-align:center; padding:16px; font-size:11px; color:var(--sub);">
+    💡 כל המחירים משוערים • יולי 2026
+  </div>
+</div>
+
+<footer>✈️ WIZZ W6 2097 · חזור 16/7 05:40 · בהצלחה משפחת יוסובוביץ! 🇵🇱⛰️🇸🇰</footer>
+
+<script>
+  function switchTab(tab, btn) {
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById('page-' + tab).classList.add('active');
+    btn.classList.add('active');
+    window.scrollTo(0, 0);
+  }
+
+  // Auto-add Google Maps buttons next to all Waze act-nav buttons
+  document.addEventListener('DOMContentLoaded', function() {
+    document.querySelectorAll('a.act-nav').forEach(function(wazeBtn) {
+      const wazeUrl = wazeBtn.href;
+      let gmapUrl;
+      if (wazeUrl.includes('?ll=')) {
+        const coords = wazeUrl.match(/ll=([\d.]+),([\d.]+)/);
+        if (coords) gmapUrl = 'https://maps.google.com/?q=' + coords[1] + ',' + coords[2];
+      } else {
+        const query = wazeUrl.replace('https://waze.com/ul?q=', '');
+        gmapUrl = 'https://maps.google.com/?q=' + query;
+      }
+
+      // Wrap in nav-btns div if not already
+      if (!wazeBtn.parentNode.classList.contains('nav-btns')) {
+        const wrapper = document.createElement('div');
+        wrapper.className = 'nav-btns';
+        wazeBtn.parentNode.insertBefore(wrapper, wazeBtn);
+        wazeBtn.textContent = '🗺️ וויז';
+        wazeBtn.target = '_blank';
+        wrapper.appendChild(wazeBtn);
+
+        if (gmapUrl) {
+          const gmapBtn = document.createElement('a');
+          gmapBtn.href = gmapUrl;
+          gmapBtn.className = 'act-nav-gmap';
+          gmapBtn.textContent = '📍 גוגל';
+          gmapBtn.target = '_blank';
+          wrapper.appendChild(gmapBtn);
+        }
+      }
+    });
+  });
+</script>
+</body>
+</html>
