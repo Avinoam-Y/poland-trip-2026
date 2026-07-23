@@ -9,16 +9,16 @@
 
   :root {
     --accent: #F4A261;
-    --bg: #0A1626;
-    --card: #142335;
+    --bg: #050B14;
+    --card: #0D1826;
     --text: #F0EDE8;
-    --sub: #8FA5BA;
-    --border: #24384C;
+    --sub: #8395A8;
+    --border: #1C2C3D;
     --time: #F4A261;
     --blue: #4EA8DE;
     --green: #52B788;
     --gold: #E9C46A;
-    --sea: #1B4965;
+    --sea: #12314A;
   }
 
   * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -35,7 +35,7 @@
   /* TAB NAV */
   .tab-nav {
     position: sticky; top: 0; z-index: 100;
-    background: #071121;
+    background: #030710;
     border-bottom: 1px solid var(--border);
     display: flex;
   }
@@ -56,7 +56,7 @@
 
   /* HERO */
   .hero {
-    background: linear-gradient(160deg, #163A57 0%, #0A1626 100%);
+    background: linear-gradient(160deg, #0E2A40 0%, #050B14 100%);
     padding: 30px 20px 24px; text-align: center;
     border-bottom: 1px solid var(--border);
   }
@@ -154,7 +154,7 @@
 
   /* SHIP PAGE */
   .ship-hero {
-    background: linear-gradient(160deg, #1B4965 0%, #0A1626 100%);
+    background: linear-gradient(160deg, #12314A 0%, #050B14 100%);
     padding: 24px 20px; text-align: center; border-bottom: 1px solid var(--border);
   }
   .ship-hero .ship-emoji { font-size: 40px; }
@@ -179,6 +179,17 @@
   .ship-desc { font-size: 12px; color: #9BB5C8; line-height: 1.6; }
   .ship-tags { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 8px; }
   .ship-tag { font-size: 10px; font-weight: 600; color: var(--blue); background: rgba(78,168,222,0.12); border: 1px solid rgba(78,168,222,0.25); padding: 3px 8px; border-radius: 10px; }
+
+  /* NEIGHBORHOOD DETAIL CARD */
+  .nb-card { margin: 0 16px 10px; background: var(--card); border-radius: 14px; border: 1px solid var(--border); padding: 14px 16px; }
+  .nb-label { font-size: 10px; font-weight: 800; color: var(--accent); text-transform: uppercase; letter-spacing: 0.8px; }
+  .nb-name { font-size: 16px; font-weight: 800; color: var(--text); margin-top: 3px; }
+  .nb-deck { font-size: 11px; color: var(--sub); margin-top: 2px; }
+  .nb-desc { font-size: 12px; color: #9BB5C8; line-height: 1.6; margin-top: 8px; }
+  .nb-list { margin-top: 8px; display: flex; flex-direction: column; gap: 5px; }
+  .nb-list-item { font-size: 11px; color: var(--text); background: rgba(255,255,255,0.03); border: 1px solid var(--border); border-radius: 8px; padding: 6px 10px; display: flex; justify-content: space-between; align-items: center; }
+  .nb-list-item::after { content: '●'; color: var(--accent); font-size: 8px; }
+  .nb-audience { display: inline-block; margin-top: 10px; font-size: 10px; font-weight: 700; color: var(--green); background: rgba(82,183,136,0.12); border: 1px solid rgba(82,183,136,0.3); padding: 4px 10px; border-radius: 10px; }
 
   /* CALCULATOR PAGE */
   .calc-header { text-align: center; padding: 24px 20px 10px; }
@@ -240,6 +251,7 @@
       <span class="tag">👑 Royal Caribbean</span>
       <span class="tag">⚓ ברצלונה</span>
       <span class="tag">🇮🇹 איטליה</span>
+      <span class="tag">👨‍👩‍👧‍👦 2 משפחות</span>
     </div>
   </div>
 
@@ -250,10 +262,18 @@
     <div class="info-item"><span class="info-label">מסלול</span><span class="info-value">7 לילות · ים תיכון מערבי</span></div>
     <div class="info-item"><span class="info-label">טרמינל</span><span class="info-value">Moll Adossat, ברצלונה</span></div>
     <div class="info-item"><span class="info-label">חירום (ספרד/איטליה)</span><span class="info-value">📞 112</span></div>
+    <div class="info-item"><span class="info-label">🏠 חדר משפחת יוסובוביץ</span><span class="info-value">#11687</span></div>
+    <div class="info-item"><span class="info-label">🏠 חדר משפחת פליגל</span><span class="info-value">#12314</span></div>
   </div>
 
   <div class="disclaimer-bar">
     ⚠️ <b>לתשומת לב:</b> תאריכי השיט (4–11/7/27) והנמלים מבוססים על המסלול הרשמי שפורסם ל-Legend of the Seas. ימי ברצלונה שלפני/אחרי ההפלגה, הטיסות והמלונות הם <b>שלד לדוגמה</b> — יש לעדכן אותם לפי ההזמנות בפועל.
+  </div>
+
+  <div class="notes-card" style="margin-top:12px;">
+    <div class="notes-title">👨‍👩‍👧‍👦 המשפחות שלנו על הספינה</div>
+    <div class="note-item"><span class="note-emoji">🏠</span><span><b>משפחת יוסובוביץ</b> – חדר מספר <b>11687</b></span></div>
+    <div class="note-item"><span class="note-emoji">🏠</span><span><b>משפחת פליגל</b> – חדר מספר <b>12314</b></span></div>
   </div>
 
   <!-- BEFORE CRUISE -->
@@ -541,12 +561,22 @@
   </div>
 
   <div class="stat-grid">
-    <div class="stat-box"><div class="stat-num">250,800</div><div class="stat-label">טונאז' (GT)</div></div>
-    <div class="stat-box"><div class="stat-num">~5,610</div><div class="stat-label">נוסעים (תפוסה כפולה)</div></div>
-    <div class="stat-box"><div class="stat-num">20</div><div class="stat-label">סיפונים</div></div>
-    <div class="stat-box"><div class="stat-num">2,805</div><div class="stat-label">תאים</div></div>
-    <div class="stat-box"><div class="stat-num">~2,350</div><div class="stat-label">אנשי צוות</div></div>
-    <div class="stat-box"><div class="stat-num">8</div><div class="stat-label">"שכונות" נושאיות</div></div>
+    <div class="stat-box"><div class="stat-num">5,610</div><div class="stat-label">נוסעים (תפוסה בסיסית)</div></div>
+    <div class="stat-box"><div class="stat-num">250,800</div><div class="stat-label">טון ברוטו</div></div>
+    <div class="stat-box"><div class="stat-num">28</div><div class="stat-label">מסעדות</div></div>
+    <div class="stat-box"><div class="stat-num">2,805</div><div class="stat-label">קבינות</div></div>
+    <div class="stat-box"><div class="stat-num">7</div><div class="stat-label">בריכות</div></div>
+    <div class="stat-box"><div class="stat-num">20+</div><div class="stat-label">ברים</div></div>
+    <div class="stat-box"><div class="stat-num">65.6 מ'</div><div class="stat-label">רוחב</div></div>
+    <div class="stat-box"><div class="stat-num">365 מ'</div><div class="stat-label">אורך (~4 מגרשי כדורגל)</div></div>
+    <div class="stat-box"><div class="stat-num">20</div><div class="stat-label">סיפונים (18 לנוסעים)</div></div>
+    <div class="stat-box"><div class="stat-num">7,600</div><div class="stat-label">קיבולת מקסימלית</div></div>
+    <div class="stat-box"><div class="stat-num">~2,350</div><div class="stat-label">אנשי צוות (יחס 1:2.4)</div></div>
+    <div class="stat-box"><div class="stat-num">22 קשר</div><div class="stat-label">מהירות שיוט (~40 קמ"ש)</div></div>
+    <div class="stat-box"><div class="stat-num">LNG</div><div class="stat-label">מנוע – גז טבעי נוזלי</div></div>
+    <div class="stat-box"><div class="stat-num">10</div><div class="stat-label">"שכונות" נושאיות</div></div>
+    <div class="stat-box"><div class="stat-num">2026</div><div class="stat-label">השקה רשמית · רומא/ברצלונה</div></div>
+    <div class="stat-box"><div class="stat-num">Meyer Turku</div><div class="stat-label">מספנה, פינלנד · אחות ל-Icon ו-Star</div></div>
   </div>
 
   <div class="section-header">
@@ -555,25 +585,87 @@
     <div class="section-line"></div>
   </div>
 
-  <div class="ship-card">
-    <div class="ship-card-header"><span class="ship-emoji-sm">🌊</span><div><div class="ship-name">AquaDome</div><div class="ship-sub">כיפת זכוכית מעל הים</div></div></div>
-    <div class="ship-desc">מתחם דגל של הספינה עם מפל מים, בריכת צלילה, מופעי אקרובטיקה בערב ו-AquaDome Market – פודהול עם דוכני אוכל מהעולם.</div>
+  <div class="nb-card">
+    <div class="nb-label">Thrill Island 🎢</div>
+    <div class="nb-name">האי המטורף</div>
+    <div class="nb-deck">📍 סיפון 16–17</div>
+    <div class="nb-desc">אזור האקסטרים – פארק המים הגדול בים (Category 6), עם 6 מגלשות ענק, FlowRider (תלוי מעל הים) ומיני-גולף, ו-Crown's Edge על קצה הספינה.</div>
+    <div class="nb-list">
+      <div class="nb-list-item">Category 6 Waterpark</div>
+      <div class="nb-list-item">FlowRider</div>
+      <div class="nb-list-item">Crown's Edge</div>
+    </div>
+    <span class="nb-audience">מתבגרים והרפתקנים</span>
   </div>
-  <div class="ship-card">
-    <div class="ship-card-header"><span class="ship-emoji-sm">🎢</span><div><div class="ship-name">Thrill Island</div><div class="ship-sub">אתגרים ומגלשות</div></div></div>
-    <div class="ship-desc">מגלשות מים קיצוניות, מתחם Basecamp למשפחות, וקצה מזון מהיר (המבורגרים, באו שרימפס).</div>
+
+  <div class="nb-card">
+    <div class="nb-label">Chill Island 🏝️</div>
+    <div class="nb-name">האי הרגוע</div>
+    <div class="nb-deck">📍 סיפון 15–17</div>
+    <div class="nb-desc">4 בריכות בסיפון פתוח, כולל Cloud 17 (מבוגרים בלבד), Royal Bay Pool – הבריכה הגדולה ביותר בים, ו-Swim & Tonic – בר בריכה.</div>
+    <span class="nb-audience">כולם – לב הספינה</span>
   </div>
-  <div class="ship-card">
-    <div class="ship-card-header"><span class="ship-emoji-sm">🏖️</span><div><div class="ship-name">Surfside</div><div class="ship-sub">שכונה משפחתית</div></div></div>
-    <div class="ship-desc">בריכת ילדים, מתקני משחק ו-Surfside Eatery – מזנון בופה משפחתי ראשון מסוגו ב-Royal Caribbean.</div>
+
+  <div class="nb-card">
+    <div class="nb-label">AquaDome 🌊</div>
+    <div class="nb-name">כיפת הזכוכית</div>
+    <div class="nb-deck">📍 סיפון 15</div>
+    <div class="nb-desc">כיפת זכוכית מעל הים עם מפל מים, בריכת צלילה, מופעי אקרובטיקה ומים בערב, ו-AquaDome Market – פודהול עם 5 דוכני אוכל מהעולם. ניתן לחגוג ארוחת ערב פרטית לעד 12 אורחים.</div>
+    <span class="nb-audience">מופעי דגל + ארוחות אירוע</span>
   </div>
-  <div class="ship-card">
-    <div class="ship-card-header"><span class="ship-emoji-sm">🌳</span><div><div class="ship-name">Central Park & Royal Promenade</div><div class="ship-sub">ירוק ופתוח</div></div></div>
-    <div class="ship-desc">גינה פתוחה עם צמחייה אמיתית ומסעדות שף, לצד שדרת הקניות והבידור המרכזית של הספינה.</div>
+
+  <div class="nb-card">
+    <div class="nb-label">The Hideaway 🍹</div>
+    <div class="nb-name">המסתור</div>
+    <div class="nb-deck">📍 סיפון 15</div>
+    <div class="nb-desc">בריכה תלויה (suspended pool) עם נוף 360°, ברים, די-ג'יי – האזור הטרנדי החדש של הספינה.</div>
+    <span class="nb-audience">בני 25–45 שמחפשים אווירת ביץ' קלאב</span>
   </div>
-  <div class="ship-card">
-    <div class="ship-card-header"><span class="ship-emoji-sm">🌙</span><div><div class="ship-name">The Hideaway & Chill Island</div><div class="ship-sub">למבוגרים בלבד</div></div></div>
-    <div class="ship-desc">אזורי בריכה שקטים למבוגרים (18+), עם בר ומוזיקה, מרוחקים מהמולת המשפחות.</div>
+
+  <div class="nb-card">
+    <div class="nb-label">Surfside 👨‍👩‍👧‍👦</div>
+    <div class="nb-name">סורפסייד</div>
+    <div class="nb-deck">📍 סיפון 7</div>
+    <div class="nb-desc">שכונה כולה למשפחות עם ילדים קטנים: בריכת ילדים, קרוסלה, מסעדה משפחתית (Surfside Eatery), גלידה.</div>
+    <span class="nb-audience">משפחות עם ילדים 0–6</span>
+  </div>
+
+  <div class="nb-card">
+    <div class="nb-label">Central Park 🌳</div>
+    <div class="nb-name">פארק מרכזי</div>
+    <div class="nb-deck">📍 סיפון 8</div>
+    <div class="nb-desc">פארק תחת כיפת השמיים עם 30,000+ צמחים אמיתיים ומסעדות שף שקטות – נשימה ירוקה בלב הספינה.</div>
+    <span class="nb-audience">ארוחות רגועות וטבע</span>
+  </div>
+
+  <div class="nb-card">
+    <div class="nb-label">Royal Promenade 🛍️</div>
+    <div class="nb-name">השדרה המלכותית</div>
+    <div class="nb-deck">📍 סיפון 5</div>
+    <div class="nb-desc">שדרת הקניות והבידור המרכזית של הספינה – חנויות, בארים ומופעי רחוב לאורך כל היום והערב.</div>
+    <span class="nb-audience">קניות ואווירה</span>
+  </div>
+
+  <div class="nb-card">
+    <div class="nb-label">Suite Neighborhood ✨</div>
+    <div class="nb-name">שכונת הסוויטות</div>
+    <div class="nb-deck">📍 סיפון 17–19</div>
+    <div class="nb-desc">אזור פרטי לאורחי סוויטה: בריכה פרטית, מסעדת שף סנדק Coastal Kitchen.</div>
+    <span class="nb-audience">אורחי סוויטה בלבד</span>
+  </div>
+
+  <div class="nb-card">
+    <div class="nb-label">Royal Theater 🎭</div>
+    <div class="nb-name">תיאטרון המלכות</div>
+    <div class="nb-desc">אולם המופעים הראשי של הספינה – הצגות בסגנון ברודוויי ומופעי בידור בכל ערב.</div>
+    <span class="nb-audience">מופעי ערב לכל המשפחה</span>
+  </div>
+
+  <div class="nb-card">
+    <div class="nb-label">Absolute Zero ⛸️</div>
+    <div class="nb-name">אולם ההחלקה על קרח</div>
+    <div class="nb-desc">אולם החלקה על קרח עם מופעים חיים – ייחודי לספינות ה-Icon Class.</div>
+    <span class="nb-audience">חוויה משפחתית ייחודית</span>
   </div>
 
   <div class="section-header">
