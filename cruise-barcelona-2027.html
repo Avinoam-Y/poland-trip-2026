@@ -1,0 +1,793 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>קרוז ים תיכון 2027 – Legend of the Seas</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;600;800;900&display=swap');
+
+  :root {
+    --accent: #F4A261;
+    --bg: #0A1626;
+    --card: #142335;
+    --text: #F0EDE8;
+    --sub: #8FA5BA;
+    --border: #24384C;
+    --time: #F4A261;
+    --blue: #4EA8DE;
+    --green: #52B788;
+    --gold: #E9C46A;
+    --sea: #1B4965;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Heebo', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    max-width: 480px;
+    margin: 0 auto;
+    min-height: 100vh;
+  }
+
+  /* TAB NAV */
+  .tab-nav {
+    position: sticky; top: 0; z-index: 100;
+    background: #071121;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+  }
+  .tab-btn {
+    flex: 1; padding: 12px 4px;
+    font-family: 'Heebo', sans-serif;
+    font-size: 11px; font-weight: 700;
+    color: var(--sub); background: none; border: none; cursor: pointer;
+    border-bottom: 3px solid transparent;
+    transition: all 0.2s;
+    display: flex; align-items: center; justify-content: center; gap: 4px;
+  }
+  .tab-btn.active { color: var(--accent); border-bottom-color: var(--accent); }
+
+  /* PAGES */
+  .page { display: none; padding-bottom: 40px; }
+  .page.active { display: block; }
+
+  /* HERO */
+  .hero {
+    background: linear-gradient(160deg, #163A57 0%, #0A1626 100%);
+    padding: 30px 20px 24px; text-align: center;
+    border-bottom: 1px solid var(--border);
+  }
+  .hero-flag { font-size: 28px; letter-spacing: 6px; margin-bottom: 8px; }
+  .hero h1 { font-size: 22px; font-weight: 900; letter-spacing: -0.5px; }
+  .hero p { font-size: 13px; color: var(--sub); margin-top: 5px; }
+  .hero-tags { display: flex; justify-content: center; gap: 8px; margin-top: 12px; flex-wrap: wrap; }
+  .tag {
+    background: rgba(244,162,97,0.15);
+    border: 1px solid rgba(244,162,97,0.3);
+    color: var(--accent); font-size: 11px; font-weight: 600;
+    padding: 4px 10px; border-radius: 20px;
+  }
+
+  /* INFO BAR */
+  .info-bar {
+    background: var(--card); border-bottom: 1px solid var(--border);
+    padding: 12px 20px;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 10px;
+  }
+  .info-item { display: flex; flex-direction: column; gap: 2px; }
+  .info-label { font-size: 10px; color: var(--sub); text-transform: uppercase; letter-spacing: 0.5px; }
+  .info-value { font-size: 12px; font-weight: 600; color: var(--text); }
+  .info-link { font-size: 12px; font-weight: 600; color: var(--blue); text-decoration: none; }
+
+  .disclaimer-bar {
+    margin: 12px 16px 0; background: rgba(244,162,97,0.08); border: 1px solid rgba(244,162,97,0.25);
+    border-radius: 10px; padding: 10px 14px; font-size: 11px; color: var(--sub); line-height: 1.5;
+  }
+  .disclaimer-bar b { color: var(--accent); }
+
+  /* SECTION HEADER */
+  .section-header {
+    display: flex; align-items: center; gap: 10px;
+    padding: 18px 20px 10px;
+  }
+  .section-flag { font-size: 18px; }
+  .section-title { font-size: 13px; font-weight: 800; text-transform: uppercase; letter-spacing: 1px; color: var(--sub); }
+  .section-line { flex: 1; height: 1px; background: var(--border); }
+
+  /* DAY CARD */
+  .day-card {
+    margin: 0 16px 12px;
+    background: var(--card);
+    border-radius: 14px; border: 1px solid var(--border); overflow: hidden;
+  }
+  .day-header {
+    padding: 12px 16px;
+    display: flex; align-items: center; justify-content: space-between;
+    border-bottom: 1px solid var(--border);
+  }
+  .day-header.land { background: rgba(78,168,222,0.15); }
+  .day-header.sea  { background: rgba(27,73,101,0.4); }
+  .day-header.port { background: rgba(244,162,97,0.15); }
+  .day-header.home { background: rgba(82,183,136,0.15); }
+  .day-num { font-size: 11px; font-weight: 800; color: var(--sub); text-transform: uppercase; letter-spacing: 1px; }
+  .day-date { font-size: 16px; font-weight: 900; color: var(--text); margin-top: 1px; }
+  .day-title { font-size: 12px; font-weight: 600; color: var(--accent); text-align: left; max-width: 180px; }
+
+  /* ACTIVITY ROW */
+  .activity {
+    display: flex; gap: 12px; padding: 10px 16px;
+    border-bottom: 1px solid rgba(36,56,76,0.6);
+    align-items: flex-start;
+  }
+  .activity:last-child { border-bottom: none; }
+  .act-time { font-size: 12px; font-weight: 700; color: var(--time); white-space: nowrap; min-width: 42px; padding-top: 1px; }
+  .act-content { flex: 1; }
+  .act-name { font-size: 13px; font-weight: 600; color: var(--text); line-height: 1.3; }
+  .act-note { font-size: 11px; color: var(--sub); margin-top: 2px; line-height: 1.4; }
+  .act-note a { color: var(--blue); text-decoration: none; }
+  .act-badge {
+    background: rgba(244,162,97,0.1); border: 1px solid rgba(244,162,97,0.2);
+    color: var(--accent); font-size: 10px; font-weight: 600;
+    padding: 2px 7px; border-radius: 10px; margin-left: 6px;
+  }
+  .act-nav {
+    background: rgba(78,168,222,0.15); border: 1px solid rgba(78,168,222,0.3);
+    color: var(--blue); border-radius: 16px; padding: 4px 8px;
+    font-size: 11px; font-weight: 600; font-family: 'Heebo', sans-serif;
+    text-decoration: none; white-space: nowrap; flex-shrink: 0; align-self: center;
+  }
+
+  /* NOTES CARD */
+  .notes-card {
+    margin: 0 16px 12px;
+    background: rgba(244,162,97,0.08); border: 1px solid rgba(244,162,97,0.2);
+    border-radius: 14px; padding: 14px 16px;
+  }
+  .notes-title { font-size: 12px; font-weight: 800; color: var(--accent); margin-bottom: 10px; text-transform: uppercase; letter-spacing: 0.5px; }
+  .note-item { display: flex; gap: 8px; margin-bottom: 6px; font-size: 12px; color: var(--sub); line-height: 1.4; align-items: flex-start; }
+  .note-item:last-child { margin-bottom: 0; }
+  .note-emoji { flex-shrink: 0; }
+  .note-item a { color: var(--blue); text-decoration: none; }
+
+  /* SHIP PAGE */
+  .ship-hero {
+    background: linear-gradient(160deg, #1B4965 0%, #0A1626 100%);
+    padding: 24px 20px; text-align: center; border-bottom: 1px solid var(--border);
+  }
+  .ship-hero .ship-emoji { font-size: 40px; }
+  .ship-hero h2 { font-size: 20px; font-weight: 900; margin-top: 8px; }
+  .ship-hero p { font-size: 12px; color: var(--sub); margin-top: 4px; }
+  .stat-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px;
+    margin: 14px 16px;
+  }
+  .stat-box {
+    background: var(--card); border: 1px solid var(--border); border-radius: 12px;
+    padding: 12px 6px; text-align: center;
+  }
+  .stat-num { font-size: 15px; font-weight: 900; color: var(--gold); }
+  .stat-label { font-size: 9px; color: var(--sub); margin-top: 3px; line-height: 1.3; }
+
+  .ship-card { margin: 0 16px 10px; background: var(--card); border-radius: 14px; border: 1px solid var(--border); overflow: hidden; padding: 14px 16px; }
+  .ship-card-header { display: flex; gap: 10px; align-items: center; margin-bottom: 6px; }
+  .ship-emoji-sm { font-size: 22px; flex-shrink: 0; }
+  .ship-name { font-size: 14px; font-weight: 700; color: var(--text); }
+  .ship-sub { font-size: 11px; color: var(--sub); margin-top: 1px; }
+  .ship-desc { font-size: 12px; color: #9BB5C8; line-height: 1.6; }
+  .ship-tags { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 8px; }
+  .ship-tag { font-size: 10px; font-weight: 600; color: var(--blue); background: rgba(78,168,222,0.12); border: 1px solid rgba(78,168,222,0.25); padding: 3px 8px; border-radius: 10px; }
+
+  /* CALCULATOR PAGE */
+  .calc-header { text-align: center; padding: 24px 20px 10px; }
+  .calc-header h2 { font-size: 19px; font-weight: 900; }
+  .calc-header p { font-size: 12px; color: var(--sub); margin-top: 5px; line-height: 1.5; }
+  .calc-card { margin: 12px 16px; background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 16px; }
+  .calc-row { margin-bottom: 14px; }
+  .calc-row:last-child { margin-bottom: 0; }
+  .calc-label { font-size: 12px; font-weight: 700; color: var(--sub); margin-bottom: 6px; display: block; }
+  .calc-select, .calc-input {
+    width: 100%; background: #0F1E30; border: 1px solid var(--border); color: var(--text);
+    font-family: 'Heebo', sans-serif; font-size: 13px; font-weight: 600;
+    padding: 10px 12px; border-radius: 10px;
+  }
+  .calc-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .calc-result-card {
+    margin: 0 16px 16px; background: linear-gradient(160deg, rgba(233,196,106,0.12), rgba(20,35,53,0.9));
+    border: 1px solid rgba(233,196,106,0.35); border-radius: 14px; padding: 16px;
+  }
+  .calc-result-title { font-size: 12px; font-weight: 800; color: var(--gold); text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 10px; }
+  .calc-line { display: flex; justify-content: space-between; align-items: baseline; padding: 6px 0; border-bottom: 1px dashed rgba(255,255,255,0.08); font-size: 12px; }
+  .calc-line:last-child { border-bottom: none; }
+  .calc-line span:first-child { color: var(--sub); }
+  .calc-line span:last-child { font-weight: 700; }
+  .calc-total { font-size: 17px !important; font-weight: 900 !important; color: var(--gold) !important; }
+  .calc-note { font-size: 10px; color: var(--sub); margin-top: 10px; line-height: 1.5; text-align: center; }
+
+  /* PRACTICAL INFO PAGE */
+  .info-card { margin: 0 16px 10px; background: var(--card); border-radius: 14px; border: 1px solid var(--border); padding: 14px 16px; }
+  .info-card-header { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+  .info-card-emoji { font-size: 18px; }
+  .info-card-title { font-size: 13px; font-weight: 800; color: var(--text); }
+  .info-card-body { font-size: 12px; color: #9BB5C8; line-height: 1.7; }
+  .info-card-body a { color: var(--blue); text-decoration: none; }
+  .info-card-body ul { padding-right: 16px; margin-top: 4px; }
+  .info-card-body li { margin-bottom: 3px; }
+
+  footer { text-align: center; padding: 20px; font-size: 11px; color: var(--sub); background: var(--bg); }
+</style>
+</head>
+<body>
+
+<nav class="tab-nav">
+  <button class="tab-btn active" onclick="switchTab('trip',this)">🗓️ מסלול</button>
+  <button class="tab-btn" onclick="switchTab('ship',this)">🚢 הספינה</button>
+  <button class="tab-btn" onclick="switchTab('calc',this)">💰 מחשבון</button>
+  <button class="tab-btn" onclick="switchTab('info',this)">ℹ️ מידע מעשי</button>
+</nav>
+
+<!-- ===== TRIP PAGE ===== -->
+<div id="page-trip" class="page active">
+
+  <div class="hero">
+    <div class="hero-flag">🇪🇸 🚢 🇮🇹</div>
+    <h1>קרוז ים תיכון 2027</h1>
+    <p>2–12 יולי 2027 • ברצלונה • 7 לילות בים</p>
+    <div class="hero-tags">
+      <span class="tag">🚢 Legend of the Seas</span>
+      <span class="tag">👑 Royal Caribbean</span>
+      <span class="tag">⚓ ברצלונה</span>
+      <span class="tag">🇮🇹 איטליה</span>
+    </div>
+  </div>
+
+  <div class="info-bar">
+    <div class="info-item"><span class="info-label">הפלגה</span><span class="info-value">4/7/27 · ברצלונה 17:00</span></div>
+    <div class="info-item"><span class="info-label">חזרה לנמל</span><span class="info-value">11/7/27 · 05:00</span></div>
+    <div class="info-item"><span class="info-label">ספינה</span><span class="info-value">Legend of the Seas · Icon Class</span></div>
+    <div class="info-item"><span class="info-label">מסלול</span><span class="info-value">7 לילות · ים תיכון מערבי</span></div>
+    <div class="info-item"><span class="info-label">טרמינל</span><span class="info-value">Moll Adossat, ברצלונה</span></div>
+    <div class="info-item"><span class="info-label">חירום (ספרד/איטליה)</span><span class="info-value">📞 112</span></div>
+  </div>
+
+  <div class="disclaimer-bar">
+    ⚠️ <b>לתשומת לב:</b> תאריכי השיט (4–11/7/27) והנמלים מבוססים על המסלול הרשמי שפורסם ל-Legend of the Seas. ימי ברצלונה שלפני/אחרי ההפלגה, הטיסות והמלונות הם <b>שלד לדוגמה</b> — יש לעדכן אותם לפי ההזמנות בפועל.
+  </div>
+
+  <!-- BEFORE CRUISE -->
+  <div class="section-header">
+    <span class="section-flag">🇪🇸</span>
+    <span class="section-title">ברצלונה – לפני ההפלגה</span>
+    <div class="section-line"></div>
+  </div>
+
+  <div class="day-card">
+    <div class="day-header land">
+      <div><div class="day-num">יום 1</div><div class="day-date">2/7 שישי</div></div>
+      <div class="day-title">✈️ נחיתה בברצלונה</div>
+    </div>
+    <div class="activity">
+      <div class="act-time">--:--</div>
+      <div class="act-content">
+        <div class="act-name">טיסה TLV → BCN</div>
+        <div class="act-note">להשלים פרטי טיסה, שעות ומספר הזמנה</div>
+      </div>
+    </div>
+    <div class="activity">
+      <div class="act-time">--:--</div>
+      <div class="act-content">
+        <div class="act-name">צ'ק אין במלון</div>
+        <div class="act-note">להשלים שם מלון וכתובת</div>
+      </div>
+    </div>
+    <div class="activity">
+      <div class="act-time">ערב</div>
+      <div class="act-content">
+        <div class="act-name">טיול ברובע גותי / לה רמבלה</div>
+        <div class="act-note">התאוששות מהטיסה + ארוחת ערב ראשונה</div>
+      </div>
+      <a class="act-nav" href="https://waze.com/ul?q=La+Rambla+Barcelona" target="_blank">וויז</a>
+    </div>
+  </div>
+
+  <div class="day-card">
+    <div class="day-header land">
+      <div><div class="day-num">יום 2</div><div class="day-date">3/7 שבת</div></div>
+      <div class="day-title">🏛️ יום סיור בברצלונה</div>
+    </div>
+    <div class="activity">
+      <div class="act-time">09:00</div>
+      <div class="act-content">
+        <div class="act-name"><span class="act-badge">אופציה</span> סגרדה פמיליה</div>
+        <div class="act-note">מומלץ להזמין כרטיסים מראש באתר הרשמי</div>
+      </div>
+      <a class="act-nav" href="https://waze.com/ul?q=Sagrada+Familia" target="_blank">וויז</a>
+    </div>
+    <div class="activity">
+      <div class="act-time">13:00</div>
+      <div class="act-content">
+        <div class="act-name">פארק גואל</div>
+        <div class="act-note">נוף פנורמי על העיר, יצירת גאודי</div>
+      </div>
+      <a class="act-nav" href="https://waze.com/ul?q=Park+Guell" target="_blank">וויז</a>
+    </div>
+    <div class="activity">
+      <div class="act-time">17:00</div>
+      <div class="act-content">
+        <div class="act-name">חוף ברצלונטה + טאפאס</div>
+        <div class="act-note">זמן חופשי לפני עליית מחר לספינה</div>
+      </div>
+      <a class="act-nav" href="https://waze.com/ul?q=Barceloneta+Beach" target="_blank">וויז</a>
+    </div>
+  </div>
+
+  <!-- CRUISE -->
+  <div class="section-header">
+    <span class="section-flag">🚢</span>
+    <span class="section-title">על הספינה – Legend of the Seas</span>
+    <div class="section-line"></div>
+  </div>
+
+  <div class="day-card">
+    <div class="day-header port">
+      <div><div class="day-num">יום 3 · הפלגה יום 1</div><div class="day-date">4/7 ראשון</div></div>
+      <div class="day-title">⚓ עלייה לספינה – ברצלונה</div>
+    </div>
+    <div class="activity">
+      <div class="act-time">11:00</div>
+      <div class="act-content">
+        <div class="act-name">צ'ק-אין בטרמינל</div>
+        <div class="act-note">Moll Adossat · יש להגיע עם דרכונים ואישור עלייה מודפס/דיגיטלי</div>
+      </div>
+      <a class="act-nav" href="https://waze.com/ul?q=Moll+Adossat+Barcelona" target="_blank">וויז</a>
+    </div>
+    <div class="activity">
+      <div class="act-time">13:00</div>
+      <div class="act-content">
+        <div class="act-name">עלייה לספינה + סיור ראשוני</div>
+        <div class="act-note">היכרות עם השכונות והמסעדות לפני ההפלגה</div>
+      </div>
+    </div>
+    <div class="activity">
+      <div class="act-time">17:00</div>
+      <div class="act-content">
+        <div class="act-name">🐚 הפלגה מברצלונה</div>
+        <div class="act-note">תרגול פינוי חירום (Muster Drill) חובה לפני ההפלגה</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="day-card">
+    <div class="day-header port">
+      <div><div class="day-num">יום 4 · הפלגה יום 2</div><div class="day-date">5/7 שני</div></div>
+      <div class="day-title">🏝️ פלמה דה מיורקה, ספרד</div>
+    </div>
+    <div class="activity">
+      <div class="act-time">08:00</div>
+      <div class="act-content"><div class="act-name">עגינה בפלמה</div></div>
+    </div>
+    <div class="activity">
+      <div class="act-time">--:--</div>
+      <div class="act-content">
+        <div class="act-name">הקתדרלה (La Seu) + הרובע העתיק</div>
+        <div class="act-note">מרחק הליכה מהנמל</div>
+      </div>
+    </div>
+    <div class="activity">
+      <div class="act-time">18:00</div>
+      <div class="act-content"><div class="act-name">חזרה לספינה – הפלגה ממשיכה</div></div>
+    </div>
+  </div>
+
+  <div class="day-card">
+    <div class="day-header sea">
+      <div><div class="day-num">יום 5 · הפלגה יום 3</div><div class="day-date">6/7 שלישי</div></div>
+      <div class="day-title">🌊 יום ים</div>
+    </div>
+    <div class="activity">
+      <div class="act-time">כל היום</div>
+      <div class="act-content">
+        <div class="act-name">מתקני הספינה</div>
+        <div class="act-note">בריכות, AquaDome, מגלשות ב-Thrill Island, מופעים בערב</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="day-card">
+    <div class="day-header port">
+      <div><div class="day-num">יום 6 · הפלגה יום 4</div><div class="day-date">7/7 רביעי</div></div>
+      <div class="day-title">🏛️ לה ספציה (פירנצה/פיזה), איטליה</div>
+    </div>
+    <div class="activity">
+      <div class="act-time">07:00</div>
+      <div class="act-content"><div class="act-name">עגינה בלה ספציה</div></div>
+    </div>
+    <div class="activity">
+      <div class="act-time">--:--</div>
+      <div class="act-content">
+        <div class="act-name"><span class="act-badge">אופציה</span> טיול יום לפירנצה או פיזה</div>
+        <div class="act-note">כשעה וחצי-שעתיים נסיעה כל כיוון · מומלץ טיול מאורגן מטעם הספינה או רכבת</div>
+      </div>
+    </div>
+    <div class="activity">
+      <div class="act-time">20:00</div>
+      <div class="act-content"><div class="act-name">הפלגה ממשיכה</div></div>
+    </div>
+  </div>
+
+  <div class="day-card">
+    <div class="day-header port">
+      <div><div class="day-num">יום 7 · הפלגה יום 5</div><div class="day-date">8/7 חמישי</div></div>
+      <div class="day-title">🏟️ צ'יוויטווקיה (רומא), איטליה</div>
+    </div>
+    <div class="activity">
+      <div class="act-time">07:00</div>
+      <div class="act-content"><div class="act-name">עגינה בצ'יוויטווקיה</div></div>
+    </div>
+    <div class="activity">
+      <div class="act-time">--:--</div>
+      <div class="act-content">
+        <div class="act-name"><span class="act-badge">אופציה</span> טיול יום לרומא</div>
+        <div class="act-note">~1.5 שעות נסיעה לרומא · יום ארוך, מומלץ לתכנן מראש (קולוסיאום, ותיקן, מזרקת טרווי)</div>
+      </div>
+    </div>
+    <div class="activity">
+      <div class="act-time">20:00</div>
+      <div class="act-content"><div class="act-name">הפלגה ממשיכה</div></div>
+    </div>
+  </div>
+
+  <div class="day-card">
+    <div class="day-header port">
+      <div><div class="day-num">יום 8 · הפלגה יום 6</div><div class="day-date">9/7 שישי</div></div>
+      <div class="day-title">🍕 נאפולי, איטליה</div>
+    </div>
+    <div class="activity">
+      <div class="act-time">07:00</div>
+      <div class="act-content"><div class="act-name">עגינה בנאפולי</div></div>
+    </div>
+    <div class="activity">
+      <div class="act-time">--:--</div>
+      <div class="act-content">
+        <div class="act-name"><span class="act-badge">אופציה</span> פומפיי / חוף אמלפי / קאפרי</div>
+        <div class="act-note">כדאי לתכנן מראש – מרחקים ותורים משתנים</div>
+      </div>
+    </div>
+    <div class="activity">
+      <div class="act-time">19:00</div>
+      <div class="act-content"><div class="act-name">הפלגה ממשיכה</div></div>
+    </div>
+  </div>
+
+  <div class="day-card">
+    <div class="day-header sea">
+      <div><div class="day-num">יום 9 · הפלגה יום 7</div><div class="day-date">10/7 שבת</div></div>
+      <div class="day-title">🌊 יום ים</div>
+    </div>
+    <div class="activity">
+      <div class="act-time">כל היום</div>
+      <div class="act-content">
+        <div class="act-name">יום פנאי על הספינה</div>
+        <div class="act-note">כדאי לארוז ולסגור חשבון לפני הערב האחרון</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- AFTER CRUISE -->
+  <div class="section-header">
+    <span class="section-flag">🇪🇸</span>
+    <span class="section-title">ברצלונה – אחרי החזרה</span>
+    <div class="section-line"></div>
+  </div>
+
+  <div class="day-card">
+    <div class="day-header home">
+      <div><div class="day-num">יום 10</div><div class="day-date">11/7 ראשון</div></div>
+      <div class="day-title">🛬 ירידה מהספינה</div>
+    </div>
+    <div class="activity">
+      <div class="act-time">05:00</div>
+      <div class="act-content"><div class="act-name">עגינה בברצלונה</div></div>
+    </div>
+    <div class="activity">
+      <div class="act-time">08:00</div>
+      <div class="act-content">
+        <div class="act-name">ירידה מהספינה + צ'ק-אין במלון</div>
+        <div class="act-note">להשלים פרטי מלון ללילה האחרון</div>
+      </div>
+    </div>
+    <div class="activity">
+      <div class="act-time">--:--</div>
+      <div class="act-content">
+        <div class="act-name">יום חופשי בעיר</div>
+        <div class="act-note">קניות אחרונות / קמפ נואו / שוק בוקריה</div>
+      </div>
+      <a class="act-nav" href="https://waze.com/ul?q=Mercat+de+la+Boqueria" target="_blank">וויז</a>
+    </div>
+  </div>
+
+  <div class="day-card">
+    <div class="day-header home">
+      <div><div class="day-num">יום 11</div><div class="day-date">12/7 שני</div></div>
+      <div class="day-title">✈️ טיסה הביתה</div>
+    </div>
+    <div class="activity">
+      <div class="act-time">--:--</div>
+      <div class="act-content">
+        <div class="act-name">טיסה BCN → TLV</div>
+        <div class="act-note">להשלים פרטי טיסה</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="notes-card">
+    <div class="notes-title">📌 הערות כלליות</div>
+    <div class="note-item"><span class="note-emoji">🛂</span><span>יש לוודא תוקף דרכון 6 חודשים לפחות ממועד החזרה.</span></div>
+    <div class="note-item"><span class="note-emoji">📅</span><span>Muster Drill (תרגול בטיחות) חובה לכל הנוסעים לפני ההפלגה מברצלונה.</span></div>
+    <div class="note-item"><span class="note-emoji">🕐</span><span>בכל נמל – לחזור לספינה לפחות 60–90 דקות לפני שעת ההפלגה הרשמית.</span></div>
+    <div class="note-item"><span class="note-emoji">🧭</span><span>מומלץ להזמין טיולי חוף (Shore Excursions) מראש דרך אתר Royal Caribbean.</span></div>
+  </div>
+
+</div>
+
+<!-- ===== SHIP PAGE ===== -->
+<div id="page-ship" class="page">
+  <div class="ship-hero">
+    <div class="ship-emoji">🚢</div>
+    <h2>Legend of the Seas</h2>
+    <p>Royal Caribbean International · ספינת Icon Class · הושקה 2026</p>
+  </div>
+
+  <div class="stat-grid">
+    <div class="stat-box"><div class="stat-num">250,800</div><div class="stat-label">טונאז' (GT)</div></div>
+    <div class="stat-box"><div class="stat-num">~5,610</div><div class="stat-label">נוסעים (תפוסה כפולה)</div></div>
+    <div class="stat-box"><div class="stat-num">20</div><div class="stat-label">סיפונים</div></div>
+    <div class="stat-box"><div class="stat-num">2,805</div><div class="stat-label">תאים</div></div>
+    <div class="stat-box"><div class="stat-num">~2,350</div><div class="stat-label">אנשי צוות</div></div>
+    <div class="stat-box"><div class="stat-num">8</div><div class="stat-label">"שכונות" נושאיות</div></div>
+  </div>
+
+  <div class="section-header">
+    <span class="section-flag">🏝️</span>
+    <span class="section-title">שכונות הספינה</span>
+    <div class="section-line"></div>
+  </div>
+
+  <div class="ship-card">
+    <div class="ship-card-header"><span class="ship-emoji-sm">🌊</span><div><div class="ship-name">AquaDome</div><div class="ship-sub">כיפת זכוכית מעל הים</div></div></div>
+    <div class="ship-desc">מתחם דגל של הספינה עם מפל מים, בריכת צלילה, מופעי אקרובטיקה בערב ו-AquaDome Market – פודהול עם דוכני אוכל מהעולם.</div>
+  </div>
+  <div class="ship-card">
+    <div class="ship-card-header"><span class="ship-emoji-sm">🎢</span><div><div class="ship-name">Thrill Island</div><div class="ship-sub">אתגרים ומגלשות</div></div></div>
+    <div class="ship-desc">מגלשות מים קיצוניות, מתחם Basecamp למשפחות, וקצה מזון מהיר (המבורגרים, באו שרימפס).</div>
+  </div>
+  <div class="ship-card">
+    <div class="ship-card-header"><span class="ship-emoji-sm">🏖️</span><div><div class="ship-name">Surfside</div><div class="ship-sub">שכונה משפחתית</div></div></div>
+    <div class="ship-desc">בריכת ילדים, מתקני משחק ו-Surfside Eatery – מזנון בופה משפחתי ראשון מסוגו ב-Royal Caribbean.</div>
+  </div>
+  <div class="ship-card">
+    <div class="ship-card-header"><span class="ship-emoji-sm">🌳</span><div><div class="ship-name">Central Park & Royal Promenade</div><div class="ship-sub">ירוק ופתוח</div></div></div>
+    <div class="ship-desc">גינה פתוחה עם צמחייה אמיתית ומסעדות שף, לצד שדרת הקניות והבידור המרכזית של הספינה.</div>
+  </div>
+  <div class="ship-card">
+    <div class="ship-card-header"><span class="ship-emoji-sm">🌙</span><div><div class="ship-name">The Hideaway & Chill Island</div><div class="ship-sub">למבוגרים בלבד</div></div></div>
+    <div class="ship-desc">אזורי בריכה שקטים למבוגרים (18+), עם בר ומוזיקה, מרוחקים מהמולת המשפחות.</div>
+  </div>
+
+  <div class="section-header">
+    <span class="section-flag">🍽️</span>
+    <span class="section-title">מסעדות עיקריות</span>
+    <div class="section-line"></div>
+  </div>
+
+  <div class="ship-card">
+    <div class="ship-desc">כלולות בהזמנה: מסעדת ה-Main Dining Room, Windjammer (בופה) ו-Surfside Eatery.<br><br>
+    בתשלום נוסף (Specialty Dining): <b>Chops Grille</b> (סטייקים), <b>Giovanni's</b> ו-<b>Sorrento's</b> (איטלקי/פיצה), <b>Izumi</b> (יפני/היבאצ'י), וארוחת שף באירוע פרטי ב-AquaDome.</div>
+    <div class="ship-tags">
+      <span class="ship-tag">🥩 Chops Grille</span>
+      <span class="ship-tag">🍝 Giovanni's</span>
+      <span class="ship-tag">🍣 Izumi</span>
+      <span class="ship-tag">🍕 Sorrento's</span>
+    </div>
+  </div>
+
+  <div class="section-header">
+    <span class="section-flag">🛏️</span>
+    <span class="section-title">סוגי תאים</span>
+    <div class="section-line"></div>
+  </div>
+
+  <div class="ship-card">
+    <div class="ship-desc">
+    <b>פנימי (Interior)</b> – 550 תאים, ללא חלון, האופציה הכלכלית ביותר.<br>
+    <b>עם נוף לים (Ocean View)</b> – 284 תאים, עם חלון.<br>
+    <b>עם מרפסת (Balcony)</b> – 1,787 תאים, הנפוצים ביותר בספינה.<br>
+    <b>סוויטה (Suite)</b> – 203 תאים, כולל Icon Loft Suite (עד 4 נוסעים, ~646 רגל²) ועד ל-Royal Loft Suite היוקרתית ביותר בצי (עד 6 נוסעים).
+    </div>
+  </div>
+
+  <div class="notes-card">
+    <div class="notes-title">🔎 מקורות</div>
+    <div class="note-item"><span class="note-emoji">🌐</span><span>הנתונים נאספו מאתר Royal Caribbean ואתרי סקירת קרוזים (cruisemapper, gangwaze). ייתכנו שינויים קלים עד מועד ההפלגה בפועל.</span></div>
+  </div>
+</div>
+
+<!-- ===== CALCULATOR PAGE ===== -->
+<div id="page-calc" class="page">
+  <div class="calc-header">
+    <h2>💰 מחשבון מחיר הקרוז</h2>
+    <p>הערכת עלות לפי סוג תא ומספר נוסעים, כולל תוכנית תשלומים עד למועד התשלום הסופי.<br><b>המחירים הם דוגמה בלבד</b> – יש להזין את הסכום האמיתי מהצעת המחיר שקיבלתם.</p>
+  </div>
+
+  <div class="calc-card">
+    <div class="calc-row">
+      <label class="calc-label">סוג תא</label>
+      <select class="calc-select" id="cabinType" onchange="calc()">
+        <option value="2005">פנימי (Interior) – ~$2,005 לנוסע</option>
+        <option value="2194">נוף לים (Ocean View) – ~$2,194 לנוסע</option>
+        <option value="2227" selected>מרפסת (Balcony) – ~$2,227 לנוסע</option>
+        <option value="3467">סוויטה (Suite) – ~$3,467 לנוסע</option>
+      </select>
+    </div>
+
+    <div class="calc-row calc-pair">
+      <div>
+        <label class="calc-label">מבוגרים</label>
+        <input class="calc-input" type="number" id="adults" value="2" min="1" max="6" onchange="calc()">
+      </div>
+      <div>
+        <label class="calc-label">ילדים</label>
+        <input class="calc-input" type="number" id="kids" value="0" min="0" max="4" onchange="calc()">
+      </div>
+    </div>
+
+    <div class="calc-row calc-pair">
+      <div>
+        <label class="calc-label">אגרות נמל ומסים (לנוסע, $)</label>
+        <input class="calc-input" type="number" id="fees" value="220" min="0" onchange="calc()">
+      </div>
+      <div>
+        <label class="calc-label">מקדמה (%)</label>
+        <input class="calc-input" type="number" id="depositPct" value="20" min="0" max="100" onchange="calc()">
+      </div>
+    </div>
+
+    <div class="calc-row">
+      <label class="calc-label">תאריך תשלום סופי (בד"כ 90 יום לפני הפלגה)</label>
+      <input class="calc-input" type="date" id="finalPaymentDate" value="2027-04-05" onchange="calc()">
+    </div>
+  </div>
+
+  <div class="calc-result-card">
+    <div class="calc-result-title">הערכת עלות</div>
+    <div class="calc-line"><span>מחיר שיט לנוסע</span><span id="rFarePerPax">–</span></div>
+    <div class="calc-line"><span>סה"כ שיט (כל הנוסעים)</span><span id="rFareTotal">–</span></div>
+    <div class="calc-line"><span>אגרות ומסים (כל הנוסעים)</span><span id="rFeesTotal">–</span></div>
+    <div class="calc-line"><span>סה"כ כולל</span><span id="rGrandTotal" class="calc-total">–</span></div>
+    <div class="calc-line"><span>מקדמה לתשלום עכשיו</span><span id="rDeposit">–</span></div>
+    <div class="calc-line"><span>יתרה לתשלום</span><span id="rBalance">–</span></div>
+    <div class="calc-line"><span>מספר חודשים עד תשלום סופי</span><span id="rMonths">–</span></div>
+    <div class="calc-line"><span>תשלום חודשי מוצע</span><span id="rMonthly">–</span></div>
+    <div class="calc-note">מחירים ב-USD, לא כוללים טיפים יומיים (Gratuities, ~$18–24 לנוסע/יום), חבילות משקאות/וויפי, טיולי חוף או ביטוח נסיעות. יש לוודא מול חברת הספנות/סוכן הנסיעות.</div>
+  </div>
+</div>
+
+<!-- ===== PRACTICAL INFO PAGE ===== -->
+<div id="page-info" class="page">
+  <div class="calc-header">
+    <h2>ℹ️ מידע מעשי</h2>
+    <p>כל מה שצריך לדעת ולהכין לפני הטיול</p>
+  </div>
+
+  <div class="info-card">
+    <div class="info-card-header"><span class="info-card-emoji">🛂</span><span class="info-card-title">מסמכים</span></div>
+    <div class="info-card-body">
+      <ul>
+        <li>דרכון בתוקף של 6 חודשים לפחות ממועד החזרה לישראל.</li>
+        <li>אזרחי ישראל בעלי דרכון ישראלי אינם זקוקים לוויזה לשהייה תיירותית קצרה בספרד/איטליה (בכפוף לתקנות בתוקף בזמן הנסיעה – מומלץ לבדוק ETIAS אם ייכנס לתוקף).</li>
+        <li>מסמך עלייה לספינה (SetSail Pass) שמופק דרך אתר/אפליקציית Royal Caribbean לפני ההפלגה.</li>
+        <li>אישור ביטוח נסיעות רפואי – מומלץ להדפיס עותק.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="info-card">
+    <div class="info-card-header"><span class="info-card-emoji">✈️</span><span class="info-card-title">טיסות</span></div>
+    <div class="info-card-body">
+      טיסות הלוך TLV→BCN וחזור BCN→TLV טרם הוזנו. יש להשלים מספרי טיסה, שעות ואסמכתאות הזמנה בלשונית "מסלול".
+    </div>
+  </div>
+
+  <div class="info-card">
+    <div class="info-card-header"><span class="info-card-emoji">💶</span><span class="info-card-title">מטבע ותשלומים</span></div>
+    <div class="info-card-body">
+      המטבע בספרד ואיטליה הוא <b>אירו (€)</b>. על הספינה עצמה כל הרכישות (משקאות, חנויות, טיפים) מחויבות בכרטיס האשראי שמקושר לחשבון הקרוז, בדולרים ($). מומלץ להודיע לחברת האשראי מראש על נסיעה לחו"ל.
+    </div>
+  </div>
+
+  <div class="info-card">
+    <div class="info-card-header"><span class="info-card-emoji">🧳</span><span class="info-card-title">אריזה</span></div>
+    <div class="info-card-body">
+      <ul>
+        <li>בגדי ים, כובע, קרם הגנה – יש שני ימי ים ובריכות רבות.</li>
+        <li>בגד רשמי אחד לפחות לערב "פורמלי/אלגנט" בספינה.</li>
+        <li>נעליים נוחות להליכה בערי הנמל (רומא, פירנצה, פומפיי).</li>
+        <li>מטען נייד ומתאם חשמל אירופי (Type C/F).</li>
+        <li>תרופות אישיות + ערכת עזרה ראשונה קטנה.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="info-card">
+    <div class="info-card-header"><span class="info-card-emoji">📶</span><span class="info-card-title">אינטרנט וסלולר</span></div>
+    <div class="info-card-body">
+      חבילת האינטרנט של הספינה (VOOM) נרכשת בנפרד או כלולה בחבילות מסוימות. מומלץ לבדוק eSIM בינלאומי לימי היבשה בברצלונה/איטליה, מכיוון שכיסוי סלולרי בים אינו זמין.
+    </div>
+  </div>
+
+  <div class="info-card">
+    <div class="info-card-header"><span class="info-card-emoji">🆘</span><span class="info-card-title">חירום</span></div>
+    <div class="info-card-body">
+      מספר חירום כללי בספרד ובאיטליה: <b>112</b>. על הספינה – פנייה למוקד שירות הלקוחות (Guest Services) הזמין 24/7 בכל שכונה מרכזית.
+    </div>
+  </div>
+
+  <div class="notes-card">
+    <div class="notes-title">📌 טיפים נוספים</div>
+    <div class="note-item"><span class="note-emoji">🎟️</span><span>להזמין טיולי חוף ומסעדות ספיישל דיינינג מראש – מקומות מתמלאים.</span></div>
+    <div class="note-item"><span class="note-emoji">🍾</span><span>ניתן להעלות בקבוק יין לנוסע ביום העלייה לספינה (בדוק מדיניות עדכנית).</span></div>
+    <div class="note-item"><span class="note-emoji">🕐</span><span>שעון הספינה עשוי להשתנות בין נמלים – לעקוב אחר ההודעות היומיות (Cruise Compass).</span></div>
+  </div>
+</div>
+
+<footer>קרוז ים תיכון 2027 · Legend of the Seas · עודכן לאחרונה 23/7/2026</footer>
+
+<script>
+  function switchTab(id, btn) {
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById('page-' + id).classList.add('active');
+    btn.classList.add('active');
+  }
+
+  function fmt(n) {
+    return '$' + n.toLocaleString('en-US', {maximumFractionDigits: 0});
+  }
+
+  function calc() {
+    const farePerPax = parseFloat(document.getElementById('cabinType').value);
+    const adults = parseInt(document.getElementById('adults').value) || 0;
+    const kids = parseInt(document.getElementById('kids').value) || 0;
+    const totalPax = adults + kids;
+    const feesPerPax = parseFloat(document.getElementById('fees').value) || 0;
+    const depositPct = parseFloat(document.getElementById('depositPct').value) || 0;
+    const finalDate = new Date(document.getElementById('finalPaymentDate').value);
+
+    const fareTotal = farePerPax * totalPax;
+    const feesTotal = feesPerPax * totalPax;
+    const grandTotal = fareTotal + feesTotal;
+    const deposit = grandTotal * (depositPct / 100);
+    const balance = grandTotal - deposit;
+
+    const today = new Date();
+    let months = (finalDate.getFullYear() - today.getFullYear()) * 12 + (finalDate.getMonth() - today.getMonth());
+    if (months < 1) months = 1;
+    const monthly = balance / months;
+
+    document.getElementById('rFarePerPax').textContent = fmt(farePerPax);
+    document.getElementById('rFareTotal').textContent = fmt(fareTotal) + ' (' + totalPax + ' נוסעים)';
+    document.getElementById('rFeesTotal').textContent = fmt(feesTotal);
+    document.getElementById('rGrandTotal').textContent = fmt(grandTotal);
+    document.getElementById('rDeposit').textContent = fmt(deposit) + ' (' + depositPct + '%)';
+    document.getElementById('rBalance').textContent = fmt(balance);
+    document.getElementById('rMonths').textContent = months + ' חודשים';
+    document.getElementById('rMonthly').textContent = fmt(monthly) + ' / חודש';
+  }
+
+  calc();
+</script>
+
+</body>
+</html>
