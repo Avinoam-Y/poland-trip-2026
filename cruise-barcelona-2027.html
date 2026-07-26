@@ -206,6 +206,24 @@
   .calc-header h2 { font-size: 19px; font-weight: 900; }
   .calc-header p { font-size: 12px; color: var(--sub); margin-top: 5px; line-height: 1.5; }
 
+  /* ADD-ON CALCULATOR (paid tab) */
+  .addon-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 14px; }
+  .addon-label { font-size: 11px; font-weight: 700; color: var(--sub); display: block; margin-bottom: 4px; }
+  .addon-input {
+    width: 100%; padding: 8px 10px; border-radius: 8px; border: 1px solid var(--border);
+    font-family: 'Heebo', sans-serif; font-size: 13px; font-weight: 600; color: var(--text); background: var(--card);
+  }
+  .addon-item { display: flex; align-items: flex-start; gap: 10px; padding: 9px 0; border-bottom: 1px solid var(--border); cursor: pointer; }
+  .addon-item:last-child { border-bottom: none; }
+  .addon-item input[type="checkbox"] { margin-top: 3px; accent-color: var(--accent); width: 16px; height: 16px; flex-shrink: 0; }
+  .addon-item-text { flex: 1; }
+  .addon-item-name { display: block; font-size: 12.5px; font-weight: 600; color: var(--text); }
+  .addon-item-note { display: block; font-size: 10.5px; color: var(--sub); margin-top: 1px; }
+  .addon-item-val { font-size: 12px; font-weight: 800; color: var(--gold); white-space: nowrap; }
+  .addon-total-row { margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--border); display: flex; justify-content: space-between; align-items: baseline; }
+  .addon-total-label { font-size: 13px; font-weight: 700; color: var(--text); }
+  .addon-total-val { font-size: 20px; font-weight: 900; color: var(--gold); }
+
   /* PRICE CARD (paid tab) */
   .price-card { margin: 0 16px 10px; background: var(--card); border-radius: 14px; border: 1px solid var(--border); padding: 14px 16px; }
   .price-card-header { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 4px; }
@@ -276,6 +294,9 @@
   <button class="tab-btn" onclick="switchTab('free',this)">✅ בחינם</button>
   <button class="tab-btn" onclick="switchTab('paid',this)">💳 בתשלום</button>
   <button class="tab-btn" onclick="switchTab('ports',this)">📍 בנמלים</button>
+  <button class="tab-btn" onclick="switchTab('flights',this)">🛫 הגעה לנמל</button>
+  <button class="tab-btn" onclick="switchTab('hotels',this)">🏨 מלונות</button>
+  <button class="tab-btn" onclick="switchTab('checklist',this)">✅ צ'ק-ליסט</button>
   <button class="tab-btn" onclick="switchTab('info',this)">ℹ️ מידע מעשי</button>
 </nav>
 
@@ -296,18 +317,20 @@
   </div>
 
   <div class="info-bar">
+    <div class="info-item"><span class="info-label">טיסה הלוך</span><span class="info-value">LY393 · 2/7 05:45→09:25</span></div>
+    <div class="info-item"><span class="info-label">טיסה חזור</span><span class="info-value">LY392 · 11/7 22:35→03:40</span></div>
     <div class="info-item"><span class="info-label">הפלגה</span><span class="info-value">4/7/27 · ברצלונה 17:00</span></div>
     <div class="info-item"><span class="info-label">חזרה לנמל</span><span class="info-value">11/7/27 · 05:00</span></div>
     <div class="info-item"><span class="info-label">ספינה</span><span class="info-value">Legend of the Seas · Icon Class</span></div>
     <div class="info-item"><span class="info-label">מסלול</span><span class="info-value">7 לילות · ים תיכון מערבי</span></div>
-    <div class="info-item"><span class="info-label">טרמינל</span><span class="info-value">Moll Adossat, ברצלונה</span></div>
+    <div class="info-item"><span class="info-label">טרמינל נמל</span><span class="info-value">Moll Adossat, ברצלונה</span></div>
     <div class="info-item"><span class="info-label">חירום (ספרד/איטליה)</span><span class="info-value">📞 112</span></div>
     <div class="info-item"><span class="info-label">🏠 חדר משפחת יוסובוביץ</span><span class="info-value">#11687</span></div>
     <div class="info-item"><span class="info-label">🏠 חדר משפחת פליגל</span><span class="info-value">#12314</span></div>
   </div>
 
   <div class="disclaimer-bar">
-    ⚠️ <b>לתשומת לב:</b> תאריכי השיט (4–11/7/27) והנמלים מבוססים על המסלול הרשמי שפורסם ל-Legend of the Seas. ימי ברצלונה שלפני/אחרי ההפלגה, הטיסות והמלונות הם <b>שלד לדוגמה</b> — יש לעדכן אותם לפי ההזמנות בפועל.
+    ⚠️ <b>לתשומת לב:</b> תאריכי השיט (4–11/7/27) והנמלים מבוססים על המסלול הרשמי שפורסם ל-Legend of the Seas. הטיסות עודכנו מהזמנת איסתא בפועל (פנייה #1507941). ימי ברצלונה והמלונות עדיין <b>שלד לדוגמה</b> — יש להשלים לפי ההזמנה הסופית.
   </div>
 
   <div class="notes-card" style="margin-top:12px;">
@@ -329,17 +352,32 @@
       <div class="day-title">✈️ נחיתה בברצלונה</div>
     </div>
     <div class="activity">
-      <div class="act-time">--:--</div>
+      <div class="act-time">03:00</div>
       <div class="act-content">
-        <div class="act-name">טיסה TLV → BCN</div>
-        <div class="act-note">להשלים פרטי טיסה, שעות ומספר הזמנה</div>
+        <div class="act-name">יציאה לנתב"ג</div>
+        <div class="act-note">טיסה מוקדמת – המראה 05:45, מומלץ להיות בשדה כ-3 שעות מראש</div>
       </div>
+    </div>
+    <div class="activity">
+      <div class="act-time">05:45</div>
+      <div class="act-content">
+        <div class="act-name">המראה TLV → ברצלונה</div>
+        <div class="act-note">אל על LY393 · Economy · פנייה #1507941 (איסתא/Beyond) · כבודת יד 8 ק"ג + מטען 23 ק"ג לנוסע</div>
+      </div>
+    </div>
+    <div class="activity">
+      <div class="act-time">09:25</div>
+      <div class="act-content">
+        <div class="act-name">נחיתה בברצלונה (BCN)</div>
+        <div class="act-note">4 נוסעים: אבינועם, רינת, שירן ורומי יוסובוביץ</div>
+      </div>
+      <a class="act-nav" href="https://waze.com/ul?q=Barcelona+El+Prat+Airport" target="_blank">וויז</a>
     </div>
     <div class="activity">
       <div class="act-time">--:--</div>
       <div class="act-content">
-        <div class="act-name">צ'ק אין במלון</div>
-        <div class="act-note">להשלים שם מלון וכתובת</div>
+        <div class="act-name">הסעה לעיר + צ'ק אין במלון</div>
+        <div class="act-note">להשלים שם מלון וכתובת (ראו לשונית "הגעה לנמל" לאפשרויות הסעה)</div>
       </div>
     </div>
     <div class="activity">
@@ -538,14 +576,14 @@
   <!-- AFTER CRUISE -->
   <div class="section-header">
     <span class="section-flag">🇪🇸</span>
-    <span class="section-title">ברצלונה – אחרי החזרה</span>
+    <span class="section-title">ברצלונה – יום החזרה</span>
     <div class="section-line"></div>
   </div>
 
   <div class="day-card">
     <div class="day-header home">
       <div><div class="day-num">יום 10</div><div class="day-date">11/7 ראשון</div></div>
-      <div class="day-title">🛬 ירידה מהספינה</div>
+      <div class="day-title">🛬 ירידה מהספינה + טיסה בלילה</div>
     </div>
     <div class="activity">
       <div class="act-time">05:00</div>
@@ -554,8 +592,8 @@
     <div class="activity">
       <div class="act-time">08:00</div>
       <div class="act-content">
-        <div class="act-name">ירידה מהספינה + צ'ק-אין במלון</div>
-        <div class="act-note">להשלים פרטי מלון ללילה האחרון</div>
+        <div class="act-name">ירידה מהספינה</div>
+        <div class="act-note">אין לילה נוסף במלון – הטיסה הביתה יוצאת באותו ערב. כדאי להפקיד מזוודות בתא אחסון (Bounce/Nannybag) ליום פנוי</div>
       </div>
     </div>
     <div class="activity">
@@ -566,18 +604,25 @@
       </div>
       <a class="act-nav" href="https://waze.com/ul?q=Mercat+de+la+Boqueria" target="_blank">וויז</a>
     </div>
-  </div>
-
-  <div class="day-card">
-    <div class="day-header home">
-      <div><div class="day-num">יום 11</div><div class="day-date">12/7 שני</div></div>
-      <div class="day-title">✈️ טיסה הביתה</div>
+    <div class="activity">
+      <div class="act-time">19:30</div>
+      <div class="act-content">
+        <div class="act-name">יציאה לשדה התעופה</div>
+        <div class="act-note">להגיע כ-3 שעות לפני ההמראה (טיסה בינלאומית)</div>
+      </div>
     </div>
     <div class="activity">
-      <div class="act-time">--:--</div>
+      <div class="act-time">22:35</div>
       <div class="act-content">
-        <div class="act-name">טיסה BCN → TLV</div>
-        <div class="act-note">להשלים פרטי טיסה</div>
+        <div class="act-name">המראה ברצלונה → תל אביב</div>
+        <div class="act-note">אל על LY392 · Economy · פנייה #1507941</div>
+      </div>
+    </div>
+    <div class="activity">
+      <div class="act-time">03:40</div>
+      <div class="act-content">
+        <div class="act-name">נחיתה בנתב"ג (יום ב' 12/7)</div>
+        <div class="act-note">הגעה הביתה לפנות בוקר</div>
       </div>
     </div>
   </div>
@@ -811,6 +856,33 @@
     <p>מחירים משוערים לפי מחקר עדכני (2026) – עשויים להשתנות לפי תאריך ומדיניות תמחור דינמית של החברה. כדאי להשוות מחיר גם דרך אתר/אפליקציית Royal Caribbean מראש (הזמנה מוקדמת = הנחה של 10–40%).</p>
   </div>
 
+  <div class="section-header"><span class="section-flag">🧮</span><span class="section-title">מחשבון תוספות</span><div class="section-line"></div></div>
+  <div class="price-card">
+    <div class="addon-grid">
+      <div>
+        <label class="addon-label">מבוגרים</label>
+        <input class="addon-input" type="number" id="addonAdults" value="2" min="1" max="6" onchange="calcAddons()">
+      </div>
+      <div>
+        <label class="addon-label">ילדים</label>
+        <input class="addon-input" type="number" id="addonKids" value="2" min="0" max="6" onchange="calcAddons()">
+      </div>
+    </div>
+    <div id="addonItems"></div>
+    <div class="addon-total-row">
+      <span class="addon-total-label">סה"כ תוספת משוערת ל-7 לילות</span>
+      <span id="addonTotal" class="addon-total-val">$0</span>
+    </div>
+    <div class="price-total">* הערכה בלבד, לא כולל מחיר ההפלגה הבסיסי עצמו. סמנו/בטלו שורות לפי מה שרלוונטי לכם.</div>
+  </div>
+
+  <div class="section-header"><span class="section-flag">🎩</span><span class="section-title">טיפ יומי לצוות (כמעט בלתי נמנע)</span><div class="section-line"></div></div>
+  <div class="price-card">
+    <div class="price-card-header"><span class="price-name">Gratuities</span><span class="price-tag">~$18–20 / יום / נוסע</span></div>
+    <div class="price-desc">מחויב אוטומטית לחשבון הספינה של כל נוסע (כולל ילדים), אלא אם משלמים מראש או מבטלים ידנית בדלפק שירות האורחים. מכסה את צוות המסעדות, חדרי האוכל וחדרי המלון.</div>
+    <div class="price-total">ל-7 לילות, 4 נוסעים: כ-$500–560 למשפחה</div>
+  </div>
+
   <div class="section-header"><span class="section-flag">🍸</span><span class="section-title">חבילות משקאות</span><div class="section-line"></div></div>
   <div class="price-card">
     <div class="price-card-header"><span class="price-name">Deluxe Beverage Package</span><span class="price-tag">$70–125 / יום</span></div>
@@ -943,6 +1015,116 @@
   </div>
 </div>
 
+<!-- ===== FLIGHTS / GETTING TO PORT PAGE ===== -->
+<div id="page-flights" class="page">
+  <div class="calc-header">
+    <h2>🛫 הגעה לנמל</h2>
+    <p>פרטי הטיסות בפועל (איסתא/Beyond, פנייה #1507941) ואיך מגיעים מהשדה לספינה ובחזרה</p>
+  </div>
+
+  <div class="port-card">
+    <div class="port-card-header">
+      <div class="port-card-title">✈️ טיסת הלוך · אל על LY393</div>
+      <div class="port-card-sub">יום שישי 2/7/27 · Economy</div>
+    </div>
+    <div class="port-card-body">
+      <div class="port-opt"><span class="port-opt-name">המראה – נתב"ג (TLV)</span><span class="port-opt-price">05:45</span></div>
+      <div class="port-opt"><span class="port-opt-name">נחיתה – ברצלונה (BCN)</span><span class="port-opt-price">09:25</span></div>
+      <div class="port-opt"><span class="port-opt-name">כבודה</span><span class="port-opt-price">יד 8 ק"ג + מטען 23 ק"ג</span></div>
+      <div class="port-rec"><b>שימו לב:</b> טיסה מוקדמת מאוד – מומלץ להגיע לנתב"ג כ-3 שעות מראש, כלומר לצאת מהבית סביב 03:00.</div>
+    </div>
+  </div>
+
+  <div class="port-card">
+    <div class="port-card-header">
+      <div class="port-card-title">✈️ טיסת חזור · אל על LY392</div>
+      <div class="port-card-sub">יום ראשון 11/7/27 (נוחתים 12/7) · Economy</div>
+    </div>
+    <div class="port-card-body">
+      <div class="port-opt"><span class="port-opt-name">המראה – ברצלונה (BCN)</span><span class="port-opt-price">22:35</span></div>
+      <div class="port-opt"><span class="port-opt-name">נחיתה – נתב"ג (TLV)</span><span class="port-opt-price">03:40 (יום ב')</span></div>
+      <div class="port-rec"><b>שימו לב:</b> הספינה חוזרת לברצלונה כבר ב-05:00 של אותו יום, כך שיש יום שלם פנוי בעיר לפני הטיסה בלילה – ראו הצעה ללו"ז בלשונית "מסלול".</div>
+    </div>
+  </div>
+
+  <div class="section-header"><span class="section-flag">🚕</span><span class="section-title">שדה תעופה ↔ עיר ↔ נמל</span><div class="section-line"></div></div>
+  <div class="price-card">
+    <div class="price-card-header"><span class="price-name">שדה (BCN) → מרכז העיר</span><span class="price-tag">€6–40</span></div>
+    <div class="price-desc">Aerobus (ישיר לפלאסה קטלוניה) ~€6–11 לכיוון · מטרו קו L9 עם תוספת שדה ~€5.50 · מונית קבועה לעיר ~€35–40, כ-25–30 דק'.</div>
+  </div>
+  <div class="price-card">
+    <div class="price-card-header"><span class="price-name">מלון/עיר → טרמינל הקרוז (Moll Adossat)</span><span class="price-tag">€15–25</span></div>
+    <div class="price-desc">מונית מומלצת ביום העלייה (עם מזוודות) · חלק מבתי המלון מציעים שאטל מסחרי בתשלום לנמל בימי הפלגה.</div>
+  </div>
+  <div class="price-card">
+    <div class="price-card-header"><span class="price-name">ירידה מהספינה → שדה (יום החזרה)</span><span class="price-tag">€35–40</span></div>
+    <div class="price-desc">אחרי הפקדת מזוודות בעיר (ראו טיפ ביום 11/7), מונית ישירה מהעיר לשדה. יש לצאת מוקדם בערב כדי להגיע 3 שעות לפני ההמראה.</div>
+  </div>
+
+  <div class="notes-card">
+    <div class="notes-title">🧳 טיפ למזוודות ביום החזרה</div>
+    <div class="note-item"><span class="note-emoji">🔐</span><span>אחרי הירידה מהספינה (08:00) ועד לטיסה (22:35) יש כ-14 שעות פנויות. שירותי אחסון מזוודות בעיר (Bounce / Nannybag) מאפשרים להיפטר מהמזוודות ולנצל את היום.</span></div>
+  </div>
+</div>
+
+<!-- ===== HOTELS PAGE ===== -->
+<div id="page-hotels" class="page">
+  <div class="calc-header">
+    <h2>🏨 מלונות בברצלונה</h2>
+    <p>עדיין לא הוזמן מלון בפועל — אלו המלצות לאזורים ולדוגמאות מלונות. יש להשלים לאחר ההזמנה.</p>
+  </div>
+
+  <div class="disclaimer-bar" style="margin:0 16px 16px;">
+    ⚠️ <b>שלד לדוגמה:</b> אין עדיין הזמנת מלון בפועל. מומלץ להזמין ~3–4 חודשים מראש (יולי הוא עונת שיא).
+  </div>
+
+  <div class="section-header"><span class="section-flag">📍</span><span class="section-title">אזורים מומלצים</span><div class="section-line"></div></div>
+  <div class="ship-card">
+    <div class="ship-card-header"><span class="ship-emoji-sm">⚓</span><div><div class="ship-name">Port Vell / Barceloneta</div><div class="ship-sub">הכי קרוב לטרמינל הקרוז</div></div></div>
+    <div class="ship-desc">כ-10 דקות מונית לנמל. קרוב לחוף ולים, אך מרוחק יחסית משאר האטרקציות בעיר.</div>
+  </div>
+  <div class="ship-card">
+    <div class="ship-card-header"><span class="ship-emoji-sm">🏛️</span><div><div class="ship-name">הרובע הגותי / אל בורן</div><div class="ship-sub">אווירה, הליכתיות, קרבה לים</div></div></div>
+    <div class="ship-desc">מרכז העיר ההיסטורי, קרוב ברגל לחוף ברצלונטה ולשוק בוקריה. הכי נוח לטיולי הרגל של יום 2 (סגרדה פמיליה, פארק גואל).</div>
+  </div>
+
+  <div class="section-header"><span class="section-flag">🛏️</span><span class="section-title">דוגמאות למלונות (לבדיקה)</span><div class="section-line"></div></div>
+  <div class="ship-card">
+    <div class="ship-desc">
+    <b>Eurostars Grand Marina</b> – המלון הקרוב ביותר לטרמינל הקרוז, 5 כוכבים, נוח ליום העלייה.<br><br>
+    <b>H10 Port Vell</b> – 4 כוכבים, אזור ברצלונטה, מתאים למשפחות, קרוב לחוף.<br><br>
+    <b>Hotel The Serras</b> – בקצה הרובע הגותי/אל בורן, קרוב למסעדות טאפאס וללב העיר.
+    </div>
+  </div>
+
+  <div class="notes-card">
+    <div class="notes-title">✅ מה כדאי לבדוק בהזמנה</div>
+    <div class="note-item"><span class="note-emoji">🚶</span><span>מרחק הליכה סביר למטרו/לרובע הגותי (לימי הסיור) וגישה נוחה לנמל (ליום העלייה).</span></div>
+    <div class="note-item"><span class="note-emoji">👨‍👩‍👧‍👦</span><span>חדר משפחתי / קווד (4 מיטות) – לא כל המלונות מציעים, כדאי לוודא מראש.</span></div>
+    <div class="note-item"><span class="note-emoji">🧳</span><span>אפשרות לאחסון מזוודות ביום הירידה מהספינה (11/7), גם אם לא לנים שם יותר.</span></div>
+  </div>
+</div>
+
+<!-- ===== CHECKLIST PAGE ===== -->
+<div id="page-checklist" class="page">
+  <div class="calc-header">
+    <h2>✅ צ'ק-ליסט לפני הטיול</h2>
+    <p>הסימונים נשמרים אוטומטית במכשיר שלכם</p>
+  </div>
+
+  <div class="section-header"><span class="section-flag">🛂</span><span class="section-title">מסמכים וביטוח</span><div class="section-line"></div></div>
+  <div class="price-card" id="chk-docs"></div>
+
+  <div class="section-header"><span class="section-flag">💳</span><span class="section-title">כספים ותשלומים</span><div class="section-line"></div></div>
+  <div class="price-card" id="chk-money"></div>
+
+  <div class="section-header"><span class="section-flag">🧳</span><span class="section-title">לפני שיוצאים מהבית</span><div class="section-line"></div></div>
+  <div class="price-card" id="chk-pack"></div>
+
+  <div class="section-header"><span class="section-flag">📲</span><span class="section-title">ברשת – לפני ההפלגה</span><div class="section-line"></div></div>
+  <div class="price-card" id="chk-online"></div>
+</div>
+
 <!-- ===== PRACTICAL INFO PAGE ===== -->
 <div id="page-info" class="page">
   <div class="calc-header">
@@ -965,7 +1147,7 @@
   <div class="info-card">
     <div class="info-card-header"><span class="info-card-emoji">✈️</span><span class="info-card-title">טיסות</span></div>
     <div class="info-card-body">
-      טיסות הלוך TLV→BCN וחזור BCN→TLV טרם הוזנו. יש להשלים מספרי טיסה, שעות ואסמכתאות הזמנה בלשונית "מסלול".
+      אל על LY393 הלוך (2/7, 05:45→09:25) ו-LY392 חזור (11/7 22:35→12/7 03:40), הוזמנו דרך איסתא/Beyond, פנייה #1507941. פרטים מלאים, כבודה והסעות מהשדה — בלשונית "🛫 הגעה לנמל".
     </div>
   </div>
 
@@ -1070,6 +1252,99 @@
 
   buildDeckSwitcher();
   showDeck(15);
+
+  const addonDefs = [
+    { id: 'dine', label: "מסעדת שף (Chops/Izumi/Giovanni's)", note: '~$55 לארוחה, פעם אחת לכל בן משפחה', calc: (a, k) => 55 * (a + k) },
+    { id: 'alcohol', label: 'אלכוהול וקוקטיילים', note: '~$14, כ-2 ביום, למבוגרים בלבד', calc: (a) => 14 * 2 * 7 * a },
+    { id: 'soft', label: 'שתייה קלה / קפה פרימיום', note: '~$4, כ-3 ביום, לכל בן משפחה', calc: (a, k) => 4 * 3 * 7 * (a + k) },
+    { id: 'wifi', label: 'Wi-Fi VOOM (Starlink)', note: '~$24 למכשיר ליום, מכשיר אחד למבוגר', calc: (a) => 24 * 7 * a },
+    { id: 'excursions', label: 'סיורי חוף (2 נמלים)', note: '~$90 לסיור, לכל בן משפחה', calc: (a, k) => 90 * 2 * (a + k) },
+    { id: 'gratuity', label: 'טיפ יומי לצוות', note: '~$18 ליום, לכל בן משפחה כולל ילדים', calc: (a, k) => 18 * 7 * (a + k), checked: true },
+    { id: 'spa', label: 'ספא וטיפולי יופי', note: '~$120 לטיפול, הערכה לטיפול אחד', calc: () => 120 }
+  ];
+
+  function renderAddons() {
+    const el = document.getElementById('addonItems');
+    el.innerHTML = addonDefs.map(d => `
+      <label class="addon-item">
+        <input type="checkbox" id="chk-${d.id}" ${d.checked ? 'checked' : ''} onchange="calcAddons()">
+        <span class="addon-item-text">
+          <span class="addon-item-name">${d.label}</span>
+          <span class="addon-item-note">${d.note}</span>
+        </span>
+        <span id="val-${d.id}" class="addon-item-val">$0</span>
+      </label>
+    `).join('');
+  }
+
+  function calcAddons() {
+    const a = parseInt(document.getElementById('addonAdults').value) || 0;
+    const k = parseInt(document.getElementById('addonKids').value) || 0;
+    let total = 0;
+    addonDefs.forEach(d => {
+      const val = d.calc(a, k);
+      document.getElementById('val-' + d.id).textContent = '$' + val.toLocaleString('en-US');
+      if (document.getElementById('chk-' + d.id).checked) total += val;
+    });
+    document.getElementById('addonTotal').textContent = '$' + total.toLocaleString('en-US');
+  }
+
+  renderAddons();
+  calcAddons();
+
+  const checklistGroups = {
+    'chk-docs': [
+      'דרכונים בתוקף 6 חודשים לפחות מ-12/7/27 (כל 4 בני המשפחה)',
+      'ביטוח נסיעות רפואי + ביטוח ביטול נסיעה',
+      'SetSail Pass מודפס/בטלפון לכל נוסע (מופק באפליקציית Royal Caribbean)',
+      'העתק דיגיטלי של הדרכונים ואישורי הטיסה'
+    ],
+    'chk-money': [
+      'מזומן באירו לטקסי/קניות קטנות (~€200–400)',
+      '2 כרטיסי אשראי בינלאומיים שונים (Visa + Mastercard)',
+      'עדכון לבנק/לחברות האשראי על נסיעה לחו"ל',
+      'הפעלת חבילת גלישה בינלאומית / eSIM לימי היבשה'
+    ],
+    'chk-pack': [
+      'בגדי ים, כובעים וקרם הגנה',
+      'בגד אלגנט אחד לפחות לערב "פורמלי" בספינה',
+      'נעליים נוחות להליכה בערי הנמל',
+      'מטען נייד + מתאם חשמל אירופי (Type C/F)',
+      'תרופות אישיות וערכת עזרה ראשונה קטנה'
+    ],
+    'chk-online': [
+      'Online Check-in באתר/אפליקציית Royal Caribbean (נפתח כ-45 יום לפני ההפלגה)',
+      'בחירת שעת עלייה לספינה (Arrival Time)',
+      'הזמנת מסעדות ספיישל דיינינג ומופעים מראש',
+      'רכישת חבילות משקאות/Wi-Fi מראש (זול יותר מאשר על הספינה)',
+      'תשלום סופי להפלגה (בד"כ עד 90 יום לפני ההפלגה)'
+    ]
+  };
+
+  function renderChecklist() {
+    const saved = JSON.parse(localStorage.getItem('cruiseChecklist') || '{}');
+    Object.entries(checklistGroups).forEach(([containerId, items]) => {
+      const el = document.getElementById(containerId);
+      if (!el) return;
+      el.innerHTML = items.map((text, i) => {
+        const itemId = containerId + '-' + i;
+        const checked = saved[itemId] ? 'checked' : '';
+        return `
+        <label class="addon-item">
+          <input type="checkbox" id="${itemId}" ${checked} onchange="toggleChecklistItem('${itemId}', this.checked)">
+          <span class="addon-item-text"><span class="addon-item-name">${text}</span></span>
+        </label>`;
+      }).join('');
+    });
+  }
+
+  function toggleChecklistItem(itemId, isChecked) {
+    const saved = JSON.parse(localStorage.getItem('cruiseChecklist') || '{}');
+    saved[itemId] = isChecked;
+    localStorage.setItem('cruiseChecklist', JSON.stringify(saved));
+  }
+
+  renderChecklist();
 </script>
 
 </body>
